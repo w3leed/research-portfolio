@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>فريق البحث — الذكاء الاصطناعي في الزراعة المستدامة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07100a;
+  --bg2: #0c1a10;
+  --bg3: #0f2014;
+  --green: #22c55e;
+  --green-dim: #16a34a;
+  --green-glow: rgba(34,197,94,0.15);
+  --gold: #eab308;
+  --gold-dim: #ca8a04;
+  --blue: #38bdf8;
+  --white: #f0fdf4;
+  --muted: rgba(240,253,244,0.55);
+  --border: rgba(34,197,94,0.14);
+  --border2: rgba(255,255,255,0.07);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--white);overflow-x:hidden;}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 2.5rem;
+  background:rgba(7,16,10,0.9);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand{display:flex;align-items:center;gap:0.75rem;}
+.nav-dot{
+  width:34px;height:34px;border-radius:8px;
+  background:linear-gradient(135deg,var(--green-dim),var(--bg3));
+  border:1px solid var(--green);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:0.72rem;color:var(--green);
+}
+.nav-name{font-size:0.95rem;font-weight:700;}
+.nav-name span{color:var(--green);}
+.nav-links{display:flex;gap:0.25rem;list-style:none;}
+.nav-links a{
+  padding:0.4rem 0.9rem;border-radius:6px;
+  color:var(--muted);text-decoration:none;font-size:0.85rem;font-weight:500;
+  transition:all 0.25s;
+}
+.nav-links a:hover{color:var(--white);background:rgba(255,255,255,0.06);}
+.nav-links a.active{color:var(--green);background:var(--green-glow);}
+
+/* HERO */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  position:relative;overflow:hidden;padding:7rem 2.5rem 4rem;
+}
+.hero-radial{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 30%,rgba(34,197,94,0.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 70%,rgba(234,179,8,0.06) 0%,transparent 50%),
+    linear-gradient(180deg,var(--bg) 0%,#050e07 100%);
+}
+.hero-lines{
+  position:absolute;inset:0;z-index:0;
+  background-image:
+    linear-gradient(rgba(34,197,94,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(34,197,94,0.03) 1px,transparent 1px);
+  background-size:40px 40px;
+}
+.hero-inner{
+  position:relative;z-index:1;max-width:1100px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:var(--green-glow);border:1px solid rgba(34,197,94,0.25);
+  border-radius:100px;padding:0.35rem 1rem;
+  font-size:0.78rem;color:var(--green);margin-bottom:1.5rem;
+  animation:slideUp 0.7s ease both;
+}
+.hero-eyebrow .dot{width:6px;height:6px;background:var(--green);border-radius:50%;animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero-h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(2rem,4.5vw,3.4rem);font-weight:800;line-height:1.1;
+  margin-bottom:0.5rem;animation:slideUp 0.7s 0.08s ease both;
+}
+.hero-h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--green),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-sub{
+  font-family:'JetBrains Mono',monospace;font-size:0.8rem;
+  color:var(--muted);letter-spacing:1px;margin-bottom:1.5rem;
+  animation:slideUp 0.7s 0.12s ease both;
+}
+.hero-bio{
+  font-size:1rem;line-height:1.85;color:var(--muted);margin-bottom:2rem;
+  animation:slideUp 0.7s 0.18s ease both;
+}
+.hero-bio strong{color:var(--white);}
+.affiliations{display:flex;flex-direction:column;gap:0.6rem;margin-bottom:2rem;animation:slideUp 0.7s 0.22s ease both;}
+.affil-item{display:flex;align-items:center;gap:0.75rem;font-size:0.85rem;color:var(--muted);}
+.affil-item::before{content:'';width:20px;height:1px;background:var(--green);flex-shrink:0;}
+.affil-item strong{color:var(--white);}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap;animation:slideUp 0.7s 0.28s ease both;}
+.btn-g{
+  background:var(--green-dim);color:var(--white);border:none;
+  padding:0.75rem 1.75rem;border-radius:8px;font-size:0.9rem;font-weight:700;
+  cursor:pointer;text-decoration:none;font-family:'Tajawal',sans-serif;
+  transition:all 0.25s;display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-g:hover{background:var(--green);transform:translateY(-2px);box-shadow:0 8px 25px rgba(34,197,94,0.3);}
+.btn-o{
+  background:transparent;color:var(--white);border:1px solid var(--border2);
+  padding:0.75rem 1.75rem;border-radius:8px;font-size:0.9rem;font-weight:600;
+  cursor:pointer;text-decoration:none;font-family:'Tajawal',sans-serif;transition:all 0.25s;
+}
+.btn-o:hover{border-color:rgba(34,197,94,0.4);color:var(--green);transform:translateY(-2px);}
+
+/* Hero right mini cards */
+.hero-right{animation:slideUp 0.7s 0.3s ease both;}
+.mini-papers{display:flex;flex-direction:column;gap:1rem;}
+.mini-paper{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:14px;padding:1.25rem 1.5rem;transition:all 0.3s;
+  cursor:pointer;position:relative;overflow:hidden;
+}
+.mini-paper::before{
+  content:'';position:absolute;top:0;right:0;
+  width:0;height:3px;transition:width 0.4s;border-radius:0 14px 0 0;
+}
+.mini-paper.p1::before{background:var(--gold);}
+.mini-paper.p2::before{background:var(--green);}
+.mini-paper:hover{border-color:rgba(34,197,94,0.25);transform:translateX(-4px);}
+.mini-paper:hover::before{width:100%;}
+.mp-badge{
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+  padding:0.2rem 0.6rem;border-radius:4px;display:inline-block;margin-bottom:0.75rem;
+}
+.mp-badge.gold{background:rgba(234,179,8,0.1);color:var(--gold);border:1px solid rgba(234,179,8,0.2);}
+.mp-badge.green{background:var(--green-glow);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.mp-title{font-size:0.9rem;font-weight:700;line-height:1.4;margin-bottom:0.5rem;}
+.mp-meta{font-size:0.78rem;color:var(--muted);display:flex;gap:1rem;flex-wrap:wrap;}
+.mp-meta strong{color:var(--white);}
+@keyframes slideUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTIONS */
+.section{padding:5rem 2.5rem;}
+.container{max-width:1100px;margin:0 auto;}
+.sec-tag{
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--green);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:0.6rem;opacity:0.8;
+}
+.sec-title{
+  font-family:'Syne',sans-serif;font-size:clamp(1.7rem,3.5vw,2.5rem);
+  font-weight:800;margin-bottom:0.75rem;line-height:1.15;
+}
+.sec-desc{font-size:0.95rem;color:var(--muted);line-height:1.85;max-width:620px;}
+
+/* PAPERS GRID */
+#papers{background:var(--bg2);}
+.papers-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:3rem;}
+.paper-card{
+  background:rgba(255,255,255,0.025);border:1px solid var(--border);
+  border-radius:16px;padding:2rem;transition:all 0.35s;
+  position:relative;overflow:hidden;display:flex;flex-direction:column;
+}
+.paper-card.p1:hover{border-color:rgba(234,179,8,0.3);transform:translateY(-4px);box-shadow:0 16px 50px rgba(234,179,8,0.07);}
+.paper-card.p2:hover{border-color:rgba(34,197,94,0.3);transform:translateY(-4px);box-shadow:0 16px 50px rgba(34,197,94,0.08);}
+.pc-number{
+  font-family:'Syne',sans-serif;font-size:4rem;font-weight:800;
+  opacity:0.06;position:absolute;top:1rem;left:1.5rem;line-height:1;
+}
+.pc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.25rem;}
+.pc-badge{font-family:'JetBrains Mono',monospace;font-size:0.72rem;padding:0.25rem 0.7rem;border-radius:5px;font-weight:600;}
+.pc-badge.gold{background:rgba(234,179,8,0.1);color:var(--gold);border:1px solid rgba(234,179,8,0.2);}
+.pc-badge.green{background:var(--green-glow);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.pc-year{font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);}
+.pc-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;line-height:1.45;margin-bottom:1rem;}
+.pc-journal{
+  font-size:0.82rem;color:var(--muted);margin-bottom:1rem;padding-bottom:1rem;
+  border-bottom:1px solid var(--border2);display:flex;align-items:center;gap:0.5rem;
+}
+.pc-abstract{font-size:0.875rem;color:var(--muted);line-height:1.8;margin-bottom:1.5rem;flex:1;}
+.pc-stats{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem;}
+.pc-stat{
+  background:rgba(255,255,255,0.04);border:1px solid var(--border2);
+  border-radius:7px;padding:0.5rem 0.9rem;text-align:center;flex:1;min-width:80px;
+}
+.pc-stat .num{font-family:'JetBrains Mono',monospace;font-size:1.1rem;font-weight:600;display:block;}
+.pc-stat .num.g{color:var(--green);}
+.pc-stat .num.gd{color:var(--gold);}
+.pc-stat .lbl{font-size:0.72rem;color:var(--muted);margin-top:0.15rem;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;}
+.tag{font-size:0.72rem;padding:0.2rem 0.6rem;border-radius:4px;background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid var(--border2);}
+.pc-links{display:flex;gap:0.75rem;flex-wrap:wrap;}
+.pc-link{
+  font-size:0.82rem;font-weight:600;text-decoration:none;
+  padding:0.5rem 1rem;border-radius:7px;transition:all 0.25s;
+  display:inline-flex;align-items:center;gap:0.4rem;font-family:'Tajawal',sans-serif;
+}
+.pc-link.g{background:var(--green-glow);color:var(--green);border:1px solid rgba(34,197,94,0.2);}
+.pc-link.gd{background:rgba(234,179,8,0.1);color:var(--gold);border:1px solid rgba(234,179,8,0.2);}
+.pc-link:hover{filter:brightness(1.2);transform:translateY(-1px);}
+
+/* DETAIL SECTIONS */
+#crop{background:var(--bg);}
+#calis{background:var(--bg2);}
+
+.formula-box{
+  background:rgba(0,0,0,0.45);border:1px solid rgba(34,197,94,0.18);
+  border-radius:12px;padding:1.75rem;font-family:'JetBrains Mono',monospace;
+  text-align:center;margin:1.5rem 0;
+}
+.formula-label{font-size:0.7rem;color:var(--green);margin-bottom:0.75rem;letter-spacing:2px;}
+.formula-main{font-size:1rem;line-height:2;color:var(--white);}
+.f-term{color:var(--green);}
+.f-lambda{color:var(--gold);}
+.formula-note{font-size:0.72rem;color:rgba(255,255,255,0.3);margin-top:0.5rem;}
+
+.cards-2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem;}
+.info-card{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:10px;padding:1.25rem;transition:all 0.25s;
+}
+.info-card:hover{border-color:rgba(34,197,94,0.25);transform:translateY(-2px);}
+.info-card .ic-num{
+  font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--green);
+  background:var(--green-glow);padding:0.15rem 0.5rem;border-radius:4px;
+  display:inline-block;margin-bottom:0.75rem;
+}
+.info-card h4{font-size:0.9rem;font-weight:700;margin-bottom:0.4rem;}
+.info-card p{font-size:0.82rem;color:var(--muted);line-height:1.7;}
+
+.result-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin:1.5rem 0;}
+.res-box{
+  background:linear-gradient(135deg,rgba(34,197,94,0.08),rgba(7,16,10,0.8));
+  border:1px solid rgba(34,197,94,0.2);border-radius:10px;padding:1.25rem;
+  text-align:center;position:relative;overflow:hidden;
+}
+.res-box.gold-b{background:linear-gradient(135deg,rgba(234,179,8,0.08),rgba(7,16,10,0.8));border-color:rgba(234,179,8,0.2);}
+.res-box::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--green),transparent);}
+.res-box.gold-b::after{background:linear-gradient(90deg,transparent,var(--gold),transparent);}
+.res-big{font-family:'JetBrains Mono',monospace;font-size:1.6rem;font-weight:600;color:var(--green);display:block;}
+.res-big.gd{color:var(--gold);}
+.res-lbl{font-size:0.75rem;color:var(--muted);margin-top:0.2rem;}
+
+.tbl-wrap{overflow-x:auto;border-radius:12px;border:1px solid rgba(34,197,94,0.12);margin-top:1.5rem;}
+table{width:100%;border-collapse:collapse;}
+thead{background:rgba(34,197,94,0.1);}
+th{padding:0.85rem 1.1rem;text-align:right;font-size:0.78rem;font-weight:700;color:var(--green);font-family:'JetBrains Mono',monospace;letter-spacing:0.5px;}
+tbody tr{border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.2s;}
+tbody tr:hover{background:rgba(34,197,94,0.04);}
+tbody tr.hl{background:rgba(34,197,94,0.08);}
+td{padding:0.8rem 1.1rem;font-size:0.85rem;color:rgba(255,255,255,0.8);}
+.badge-sm{font-family:'JetBrains Mono',monospace;font-size:0.7rem;padding:0.15rem 0.5rem;border-radius:4px;}
+.badge-sm.g{background:var(--green-glow);color:var(--green);}
+.badge-sm.gd{background:rgba(234,179,8,0.1);color:var(--gold);}
+
+/* BSI */
+.bsi-section{background:rgba(0,0,0,0.3);border-radius:12px;padding:1.5rem;margin:1.5rem 0;}
+.bsi-row{display:flex;align-items:center;gap:1rem;margin-bottom:1rem;}
+.bsi-row:last-child{margin-bottom:0;}
+.bsi-lbl{font-size:0.82rem;color:var(--muted);min-width:130px;text-align:left;}
+.bsi-track{flex:1;height:10px;background:rgba(255,255,255,0.07);border-radius:100px;overflow:hidden;}
+.bsi-fill{height:100%;border-radius:100px;}
+.bsi-val{font-family:'JetBrains Mono',monospace;font-size:0.8rem;min-width:45px;text-align:right;}
+
+/* ALGO */
+.algo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0.75rem;margin-top:1.5rem;}
+.algo-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:1.1rem;text-align:center;transition:all 0.25s;}
+.algo-card:hover{border-color:rgba(234,179,8,0.3);transform:translateY(-2px);}
+.algo-pct{font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--gold);display:block;}
+.algo-name{font-size:0.8rem;color:var(--muted);margin-top:0.25rem;}
+
+.data-sources{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-top:1.5rem;}
+.src-item{
+  background:rgba(255,255,255,0.03);border:1px solid var(--border);
+  border-radius:8px;padding:0.9rem 1.1rem;display:flex;align-items:center;gap:0.75rem;
+  font-size:0.85rem;transition:all 0.2s;
+}
+.src-item:hover{border-color:rgba(234,179,8,0.25);}
+.src-icon{font-size:1.2rem;flex-shrink:0;}
+.src-text strong{color:var(--white);display:block;font-size:0.87rem;}
+.src-text span{color:var(--muted);font-size:0.78rem;}
+
+.detail-layout{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:3rem;align-items:start;}
+
+/* AUTHORS */
+#authors{background:var(--bg);}
+.team-section{margin-top:3rem;}
+.team-label{
+  font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--gold);
+  letter-spacing:3px;text-transform:uppercase;margin-bottom:1.25rem;opacity:0.85;
+  display:flex;align-items:center;gap:0.75rem;
+}
+.team-label::after{content:'';flex:1;height:1px;background:rgba(234,179,8,0.2);}
+.authors-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.supervisors-row{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:1.5rem;}
+
+/* supervisor card slight differentiation */
+.author-c{
+  background:rgba(255,255,255,0.025);border:1px solid var(--border);
+  border-radius:14px;padding:1.75rem;text-align:center;transition:all 0.3s;
+}
+.author-c:hover{border-color:rgba(34,197,94,0.3);transform:translateY(-3px);}
+.author-c.supervisor{border-color:rgba(234,179,8,0.15);}
+.author-c.supervisor:hover{border-color:rgba(234,179,8,0.35);}
+.author-av{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--green-dim),var(--bg3));
+  border:2px solid rgba(34,197,94,0.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.6rem;margin:0 auto 1rem;
+}
+.author-av.sup{background:linear-gradient(135deg,var(--gold-dim),#3d2a00);border-color:rgba(234,179,8,0.35);}
+.author-c h3{font-size:1rem;font-weight:700;margin-bottom:0.3rem;}
+.author-c .role{font-size:0.8rem;color:var(--green);margin-bottom:0.75rem;}
+.author-c .role.sup-role{color:var(--gold);}
+.author-c .affils{font-size:0.8rem;color:var(--muted);line-height:1.75;}
+.author-c .emails{margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid var(--border2);}
+.author-c .emails a{
+  display:block;font-size:0.73rem;color:var(--muted);
+  font-family:'JetBrains Mono',monospace;text-decoration:none;
+  transition:color 0.2s;margin-bottom:0.2rem;
+}
+.author-c .emails a:hover{color:var(--green);}
+
+/* CITATIONS */
+#citations{background:var(--bg2);}
+.cite-cards{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:2.5rem;}
+.cite-card{background:rgba(0,0,0,0.4);border:1px solid rgba(34,197,94,0.15);border-radius:12px;padding:1.5rem;position:relative;}
+.cite-card .c-label{font-family:'JetBrains Mono',monospace;font-size:0.7rem;color:var(--green);margin-bottom:0.75rem;display:flex;align-items:center;gap:0.5rem;}
+.cite-card .c-label::after{content:'';flex:1;height:1px;background:rgba(34,197,94,0.2);}
+.cite-code{font-family:'JetBrains Mono',monospace;font-size:0.77rem;line-height:1.9;color:rgba(255,255,255,0.7);}
+.c-key{color:var(--green);}
+.c-val{color:var(--gold);}
+.copy-btn{
+  position:absolute;top:1rem;left:1rem;
+  background:var(--green-glow);border:1px solid rgba(34,197,94,0.2);
+  color:var(--green);padding:0.3rem 0.75rem;border-radius:5px;
+  font-size:0.72rem;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all 0.2s;
+}
+.copy-btn:hover{background:rgba(34,197,94,0.2);}
+
+/* FOOTER */
+footer{background:#020a04;border-top:1px solid var(--border);padding:2.5rem;text-align:center;}
+footer p{font-size:0.82rem;color:rgba(255,255,255,0.25);line-height:2;}
+footer a{color:var(--green);text-decoration:none;}
+footer strong{color:rgba(255,255,255,0.5);}
+
+/* UTILS */
+.divider{height:1px;background:linear-gradient(90deg,transparent,rgba(34,197,94,0.25),transparent);margin:2rem 0;}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity 0.65s ease,transform 0.65s ease;}
+.reveal.in{opacity:1;transform:translateY(0);}
+
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .papers-grid,.detail-layout{grid-template-columns:1fr;}
+  .result-row{grid-template-columns:1fr 1fr;}
+  .authors-row{grid-template-columns:1fr 1fr;}
+  .supervisors-row{grid-template-columns:1fr;}
+  .cite-cards{grid-template-columns:1fr;}
+  .cards-2{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:600px){
+  nav{padding:1rem;}
+  .nav-links{display:none;}
+  .result-row{grid-template-columns:1fr 1fr;}
+  .data-sources,.authors-row{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-dot">AI</div>
+    <div class="nav-name">بحوث <span>الذكاء الاصطناعي الزراعي</span></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#papers" class="active">الأبحاث</a></li>
+    <li><a href="#crop">توصية المحاصيل</a></li>
+    <li><a href="#calis">CALIS</a></li>
+    <li><a href="#authors">فريق البحث</a></li>
+    <li><a href="#citations">الاقتباس</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-radial"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="dot"></span>
+        أبحاث منشورة — الذكاء الاصطناعي في الزراعة المستدامة
+      </div>
+      <h1 class="hero-h1">
+        ذكاء اصطناعي<br>
+        <em>لزراعة مصر</em><br>
+        أكثر استدامة
+      </h1>
+      <div class="hero-sub">AI · MACHINE LEARNING · PRECISION AGRICULTURE · EGYPT</div>
+      <p class="hero-bio">
+        فريق بحثي من <strong>جامعة المنيا</strong> و<strong>جامعة لوتس</strong>
+        و<strong>EJUST الإسكندرية</strong> يعمل على تطبيقات الذكاء الاصطناعي
+        في الزراعة المصرية — من توصية المحاصيل المثلى إلى تشخيص أمراض النباتات
+        بناءً على بيانات ميدانية حقيقية.
+      </p>
+      <div class="affiliations">
+        <div class="affil-item"><strong>جامعة المنيا</strong> — كلية الحاسبات والمعلومات</div>
+        <div class="affil-item"><strong>جامعة لوتس</strong> — كلية الحاسبات وتقنية المعلومات، المنيا</div>
+        <div class="affil-item"><strong>EJUST</strong> — جامعة مصر-اليابان للعلوم والتكنولوجيا، الإسكندرية</div>
+      </div>
+      <div class="hero-actions">
+        <a href="#papers" class="btn-g">🔬 استعرض الأبحاث</a>
+        <a href="#authors" class="btn-o">فريق البحث</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="mini-papers">
+        <!-- Paper 1 = Crop -->
+        <div class="mini-paper p1" onclick="document.getElementById('crop').scrollIntoView({behavior:'smooth'})">
+          <div class="mp-badge gold">IJISAE 2025 · مفهرس Scopus · بحث أول</div>
+          <div class="mp-title">دراسة مقارنة لنماذج الذكاء الاصطناعي لتوصية المحاصيل في مصر</div>
+          <div class="mp-meta">
+            <span>Random Forest <strong>100%</strong></span>
+            <span>XGBoost <strong>99.69%</strong></span>
+            <span><strong>24</strong> محصولاً</span>
+          </div>
+        </div>
+        <!-- Paper 2 = CALIS -->
+        <div class="mini-paper p2" onclick="document.getElementById('calis').scrollIntoView({behavior:'smooth'})">
+          <div class="mp-badge green">Preprint 2026 · بحث ثانٍ</div>
+          <div class="mp-title">CALIS: تشخيص أمراض النباتات بتعلم نقل موثوق وقابل للتفسير</div>
+          <div class="mp-meta">
+            <span>دقة <strong>95.1%</strong></span>
+            <span>BSI انخفض <strong>75.1%</strong></span>
+            <span>Macro-F1 <strong>0.910</strong></span>
+          </div>
+        </div>
+        <!-- Quick stats -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.75rem;margin-top:0.5rem;">
+          <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--green);">2</div>
+            <div style="font-size:0.75rem;color:var(--muted);">بحث منشور</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.5rem;font-weight:600;color:var(--gold);">3</div>
+            <div style="font-size:0.75rem;color:var(--muted);">مؤسسات</div>
+          </div>
+          <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:10px;padding:1rem;text-align:center;">
+            <div style="font-family:'JetBrains Mono',monospace;font-size:1.4rem;font-weight:600;color:var(--blue);">مصر</div>
+            <div style="font-size:0.75rem;color:var(--muted);">التطبيق</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAPERS OVERVIEW -->
+<section class="section" id="papers">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">// الأبحاث المنشورة</div>
+      <h2 class="sec-title">بحثان متكاملان في الزراعة الذكية</h2>
+      <p class="sec-desc">
+        البحث الأول يُوصي بالمحاصيل الأمثل لكل منطقة بناءً على التربة والمناخ،
+        والبحث الثاني يُشخّص أمراض النباتات بموثوقية ميدانية — معاً يُشكّلان منظومة متكاملة للزراعة الدقيقة.
+      </p>
+    </div>
+
+    <div class="papers-grid">
+      <!-- Crop Card = Paper 1 -->
+      <div class="paper-card p1 reveal">
+        <div class="pc-number">01</div>
+        <div class="pc-top">
+          <span class="pc-badge gold">توصية المحاصيل · البحث الأول</span>
+          <span class="pc-year">IJISAE · Vol.13 · 2025</span>
+        </div>
+        <div class="pc-title">
+          دراسة مقارنة لنماذج الذكاء الاصطناعي لتوصية المحاصيل في مصر
+        </div>
+        <div class="pc-journal" style="font-size:0.8rem;">
+          International Journal of Intelligent Systems and Applications in Engineering
+          &nbsp;<span style="color:var(--gold);font-size:0.72rem;">· Scopus Indexed</span>
+          &nbsp;<span style="color:var(--muted);font-size:0.72rem;">· ISSN: 2147-6799</span>
+        </div>
+        <div class="pc-abstract">
+          نموذج توصية محاصيل قائم على التعلم التجميعي (Ensemble Learning) مبني على بيانات حقيقية
+          من هيئة الأرصاد الجوية المصرية، وزارة الزراعة، وNASA. يغطي محافظتَي المنيا والبحيرة
+          ويُوصي بأنسب المحاصيل بناءً على خصائص التربة والمناخ وتاريخ الإنتاج الزراعي.
+        </div>
+        <div class="pc-stats">
+          <div class="pc-stat"><span class="num gd">100%</span><div class="lbl">Random Forest</div></div>
+          <div class="pc-stat"><span class="num gd">99.69%</span><div class="lbl">XGBoost</div></div>
+          <div class="pc-stat"><span class="num gd">24</span><div class="lbl">محصول</div></div>
+          <div class="pc-stat"><span class="num gd">12,000</span><div class="lbl">عينة تدريب</div></div>
+        </div>
+        <div class="pc-tags">
+          <span class="tag">Random Forest</span><span class="tag">XGBoost</span>
+          <span class="tag">SMOTE</span><span class="tag">CNN</span>
+          <span class="tag">Egypt</span><span class="tag">NASA Data</span>
+          <span class="tag">Ensemble Learning</span>
+        </div>
+        <div class="pc-links">
+          <a href="https://ijisae.org/index.php/IJISAE/article/view/7971" target="_blank" class="pc-link gd">↗ الورقة المنشورة</a>
+          <a href="#crop" class="pc-link" style="background:transparent;color:var(--muted);border:1px solid var(--border2);">التفاصيل ←</a>
+        </div>
+      </div>
+
+      <!-- CALIS Card = Paper 2 -->
+      <div class="paper-card p2 reveal">
+        <div class="pc-number">02</div>
+        <div class="pc-top">
+          <span class="pc-badge green">تشخيص أمراض النباتات · البحث الثاني</span>
+          <span class="pc-year">2026 — Preprint</span>
+        </div>
+        <div class="pc-title">
+          تعلم نقل موثوق وقابل للتفسير للزراعة الدقيقة المستدامة: CALIS
+        </div>
+        <div class="pc-journal" style="font-size:0.8rem;">
+          Reproducible and Explainable Transfer Learning for Sustainable Precision Agriculture
+        </div>
+        <div class="pc-abstract">
+          يُقدّم إطار CALIS دالة خسارة تدريبية تُحوّل مخرجات Grad-CAM إلى قيود تدريبية صريحة،
+          تمنع النموذج من الاعتماد على الخلفية وتُركّز انتباهه على مناطق الإصابة الفعلية،
+          مما يُقلّل الاعتماد على السياق غير ذي الصلة ويرفع الموثوقية الميدانية بشكل قياسي.
+        </div>
+        <div class="pc-stats">
+          <div class="pc-stat"><span class="num g">95.1%</span><div class="lbl">الدقة</div></div>
+          <div class="pc-stat"><span class="num g">0.910</span><div class="lbl">Macro-F1</div></div>
+          <div class="pc-stat"><span class="num g">75.1%↓</span><div class="lbl">BSI</div></div>
+          <div class="pc-stat"><span class="num g">15</span><div class="lbl">فئة مرض</div></div>
+        </div>
+        <div class="pc-tags">
+          <span class="tag">PlantVillage</span><span class="tag">Transfer Learning</span>
+          <span class="tag">Grad-CAM</span><span class="tag">ResNet50</span>
+          <span class="tag">TFLite</span><span class="tag">XAI</span>
+          <span class="tag">Background Invariance</span>
+        </div>
+        <div class="pc-links">
+          <a href="#calis" class="pc-link g">التفاصيل الكاملة ←</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROP DETAIL = Section 1 -->
+<section class="section" id="crop">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">// البحث الأول — IJISAE 2025</div>
+      <h2 class="sec-title">توصية المحاصيل الأمثل لمصر بالذكاء الاصطناعي</h2>
+      <p class="sec-desc">
+        نموذج قائم على بيانات ميدانية حقيقية من محافظتَي المنيا والبحيرة يُوصي بقائمة مرتبة
+        من المحاصيل المناسبة لكل منطقة بناءً على التربة والمناخ والتاريخ الزراعي.
+      </p>
+    </div>
+
+    <h3 class="reveal" style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-top:2.5rem;margin-bottom:0.5rem;">أداء الخوارزميات المقارنة</h3>
+    <div class="algo-grid reveal">
+      <div class="algo-card"><span class="algo-pct">100%</span><div class="algo-name">Random Forest ★</div></div>
+      <div class="algo-card"><span class="algo-pct">99.69%</span><div class="algo-name">XGBoost ★</div></div>
+      <div class="algo-card"><span class="algo-pct">98.55%</span><div class="algo-name">Neural Network</div></div>
+      <div class="algo-card"><span class="algo-pct">98.05%</span><div class="algo-name">Logistic Regression</div></div>
+      <div class="algo-card"><span class="algo-pct">94%</span><div class="algo-name">SVM</div></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="detail-layout reveal">
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:1rem;">مصادر البيانات الحقيقية</h3>
+        <div class="data-sources">
+          <div class="src-item"><div class="src-icon">🌤️</div><div class="src-text"><strong>هيئة الأرصاد الجوية المصرية</strong><span>محطة المنيا — بيانات 1975-2022</span></div></div>
+          <div class="src-item"><div class="src-icon">🌾</div><div class="src-text"><strong>وزارة الزراعة وإصلاح الأراضي</strong><span>إحصاءات محافظتَي المنيا والبحيرة</span></div></div>
+          <div class="src-item"><div class="src-icon">🛰️</div><div class="src-text"><strong>NASA</strong><span>بيانات مناخية من الأقمار الصناعية</span></div></div>
+          <div class="src-item"><div class="src-icon">📊</div><div class="src-text"><strong>الجهاز المركزي للتعبئة والإحصاء</strong><span>إحصاءات الإنتاج الزراعي 2022</span></div></div>
+        </div>
+
+        <div style="margin-top:1.5rem;">
+          <h3 style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:1rem;">تفاصيل مجموعة البيانات</h3>
+          <div class="cards-2">
+            <div class="info-card"><h4>البيانات الأصلية</h4><p>2,400 مشاهدة حقيقية لـ 24 محصولاً مختلفاً — 100 مشاهدة لكل محصول من مصادر موثوقة</p></div>
+            <div class="info-card"><h4>بعد التوسيع بـ SMOTE</h4><p>12,000 عينة نهائية (500 لكل فئة) مع ضمان الملاءمة الزراعية الحقيقية لكل عينة اصطناعية</p></div>
+            <div class="info-card"><h4>المتغيرات المدروسة</h4><p>النيتروجين (N)، الفوسفور (P)، البوتاسيوم (K)، درجة الحرارة، الرطوبة، الأمطار، درجة الحموضة، نوع التربة</p></div>
+            <div class="info-card"><h4>تقسيم التدريب</h4><p>70% تدريب / 30% اختبار مع ترميز One-Hot لصور التربة وتوحيد المتغيرات الرقمية</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;margin-bottom:1rem;">المحاصيل المُوصى بها (24 محصولاً)</h3>
+        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:1.5rem;">
+          <span class="tag">قمح</span><span class="tag">أرز</span><span class="tag">ذرة</span>
+          <span class="tag">قصب سكر</span><span class="tag">مانجو</span><span class="tag">موز</span>
+          <span class="tag">برتقال</span><span class="tag">عنب</span><span class="tag">تفاح</span>
+          <span class="tag">قهوة</span><span class="tag">جوز هند</span><span class="tag">بطيخ</span>
+          <span class="tag">شمام</span><span class="tag">رمان</span><span class="tag">بابايا</span>
+          <span class="tag">حمص</span><span class="tag">عدس</span><span class="tag">فاصوليا سوداء</span>
+          <span class="tag">قطن</span><span class="tag">جوت</span><span class="tag">فاصوليا</span>
+          <span class="tag">ماش</span><span class="tag">حمام</span><span class="tag">فول الصويا</span>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>المنطقة</th><th>المحاصيل الموصى بها</th><th>الدقة</th></tr></thead>
+            <tbody>
+              <tr><td>محافظة المنيا</td><td>الذرة، القمح، قصب السكر، الطماطم</td><td><span class="badge-sm gd">~100%</span></td></tr>
+              <tr><td>محافظة البحيرة</td><td>الأرز، القطن، الذرة، البطيخ</td><td><span class="badge-sm gd">~100%</span></td></tr>
+              <tr class="hl"><td>نتيجة ميدانية</td><td>الفلفل الحار — 48 طن/فدان (مقابل 18 بدون توصية)</td><td><span class="badge-sm g">+167%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:1.5rem;background:rgba(234,179,8,0.06);border:1px solid rgba(234,179,8,0.15);border-radius:10px;padding:1.25rem;">
+          <div style="font-size:0.82rem;color:var(--gold);font-weight:700;margin-bottom:0.5rem;">📱 تطبيق الجوال (عربي / إنجليزي)</div>
+          <p style="font-size:0.85rem;color:var(--muted);line-height:1.75;">
+            تطبيق ثنائي اللغة يُدخل المزارع بيانات التربة والمناخ ويحصل على قائمة مرتبة بالمحاصيل الأنسب،
+            مع نصائح زراعية صوتية ومرئية قابلة للمشاركة.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALIS DETAIL = Section 2 -->
+<section class="section" id="calis">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">// البحث الثاني — CALIS 2026</div>
+      <h2 class="sec-title">تشخيص أمراض النباتات بموثوقية ميدانية</h2>
+      <p class="sec-desc">
+        يُعيد CALIS صياغة مشكلة التشخيص من "دقة عالية في المختبر"
+        إلى "موثوقية حقيقية في الحقل" عبر قيود تدريبية مشتقة مباشرةً من مخرجات XAI.
+      </p>
+    </div>
+
+    <div class="formula-box reveal">
+      <div class="formula-label">// CALIS TRAINING OBJECTIVE</div>
+      <div class="formula-main">
+        <span class="f-term">L<sub>CALIS</sub></span> =
+        <span class="f-term">L<sub>CE</sub></span> +
+        <span class="f-lambda">λ<sub>att</sub></span>·<span class="f-term">L<sub>att</sub></span> +
+        <span class="f-lambda">λ<sub>bg</sub></span>·<span class="f-term">L<sub>bg</sub></span> +
+        <span class="f-lambda">λ<sub>conf</sub></span>·<span class="f-term">L<sub>conf</sub></span>
+      </div>
+      <div class="formula-note">جميع أوزان λ = 0.5 &nbsp;|&nbsp; Adam optimizer &nbsp;|&nbsp; 20 epochs &nbsp;|&nbsp; SEED = 42 &nbsp;|&nbsp; ResNet50 + ImageNet</div>
+    </div>
+
+    <div class="cards-2 reveal">
+      <div class="info-card"><div class="ic-num">L_att — قمع الخلفية</div><h4>تركيز الانتباه على منطقة الإصابة</h4><p>يُعاقب النموذج على تشتت Grad-CAM خارج منطقة الورقة باستخدام قناع ناعم مبني من إحصاءات الزوايا.</p></div>
+      <div class="info-card"><div class="ic-num">L_bg — ثبات الخلفية</div><h4>استقلالية القرار عن الخلفية</h4><p>لكل صورة يُستبدل فيها خلفيتها عشوائياً، ويُفرض تماسك التنبؤ بين النسختين عبر KL divergence.</p></div>
+      <div class="info-card"><div class="ic-num">L_conf — هامش الالتباس</div><h4>فصل الأمراض المتشابهة بصرياً</h4><p>أزواج الالتباس الأكثر تكراراً في مصفوفة الأخطاء تُستهدف بهامش فصل logit صريح لتقليل معدل الخطأ المتكرر.</p></div>
+      <div class="info-card"><div class="ic-num">BSI — مؤشر الحساسية</div><h4>قياس موضوعي لموثوقية النموذج</h4><p>يقيس مدى تأثّر التنبؤ باستبدال الخلفية — كلما انخفض BSI زادت موثوقية النموذج في البيئات الميدانية المفتوحة.</p></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <h3 class="reveal" style="font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:0.25rem;">النتائج الرئيسية — PlantVillage (15 فئة)</h3>
+    <p class="reveal" style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">تقسيم ثابت: n=20,638 صورة | SEED=42 | 3 نماذج أساسية مقابل CALIS</p>
+
+    <div class="result-row reveal">
+      <div class="res-box"><span class="res-big">95.1%</span><div class="res-lbl">دقة CALIS</div></div>
+      <div class="res-box"><span class="res-big">0.910</span><div class="res-lbl">Macro-F1</div></div>
+      <div class="res-box gold-b"><span class="res-big gd">0.142</span><div class="res-lbl">BSI mean ↓</div></div>
+      <div class="res-box gold-b"><span class="res-big gd">75.1%</span><div class="res-lbl">تخفيض BSI</div></div>
+    </div>
+
+    <div class="bsi-section reveal">
+      <div style="font-size:0.82rem;color:var(--muted);margin-bottom:1rem;">مقارنة حساسية الخلفية (BSI) — القيمة الأقل تعني موثوقية أعلى في الحقل</div>
+      <div class="bsi-row">
+        <div class="bsi-lbl" style="color:#f87171;">Baseline ResNet50</div>
+        <div class="bsi-track"><div class="bsi-fill" style="width:57%;background:linear-gradient(90deg,#ef4444,#f97316);"></div></div>
+        <div class="bsi-val" style="color:#f87171;">0.570</div>
+      </div>
+      <div class="bsi-row">
+        <div class="bsi-lbl" style="color:#fb923c;">EfficientNetB0</div>
+        <div class="bsi-track"><div class="bsi-fill" style="width:27.9%;background:linear-gradient(90deg,#f97316,#eab308);"></div></div>
+        <div class="bsi-val" style="color:#fb923c;">0.279</div>
+      </div>
+      <div class="bsi-row">
+        <div class="bsi-lbl" style="color:#facc15;">MobileNetV2</div>
+        <div class="bsi-track"><div class="bsi-fill" style="width:37.2%;background:linear-gradient(90deg,#eab308,#a3e635);"></div></div>
+        <div class="bsi-val" style="color:#facc15;">0.372</div>
+      </div>
+      <div class="bsi-row">
+        <div class="bsi-lbl" style="color:var(--green);">✦ CALIS-ResNet50</div>
+        <div class="bsi-track"><div class="bsi-fill" style="width:14.2%;background:linear-gradient(90deg,var(--green-dim),var(--green));"></div></div>
+        <div class="bsi-val" style="color:var(--green);">0.142</div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <h3 style="font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:0.5rem;">أبرز تحسينات مصفوفة الالتباس</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>زوج الالتباس (الفئة الحقيقية ← الفئة المتنبأ)</th><th>Baseline %</th><th>CALIS %</th><th>التحسن</th></tr></thead>
+          <tbody>
+            <tr><td>Tomato Early blight ← Late blight</td><td>10.67</td><td>2.67</td><td><span class="badge-sm g">-75.0%</span></td></tr>
+            <tr><td>Tomato Early blight ← Bacterial spot</td><td>9.33</td><td>0.00</td><td><span class="badge-sm gd">-100%</span></td></tr>
+            <tr><td>Potato healthy ← Late blight</td><td>8.70</td><td>0.00</td><td><span class="badge-sm gd">-100%</span></td></tr>
+            <tr><td>Tomato Early blight ← Target Spot</td><td>7.33</td><td>2.00</td><td><span class="badge-sm g">-72.7%</span></td></tr>
+            <tr><td>Tomato Early blight ← Septoria leaf spot</td><td>6.00</td><td>0.00</td><td><span class="badge-sm gd">-100%</span></td></tr>
+            <tr><td>Pepper bell Bacterial spot ← Healthy</td><td>4.70</td><td>0.00</td><td><span class="badge-sm gd">-100%</span></td></tr>
+            <tr><td>Potato Late blight ← Tomato Late blight</td><td>4.00</td><td>0.00</td><td><span class="badge-sm gd">-100%</span></td></tr>
+            <tr class="hl"><td colspan="4" style="text-align:center;font-size:0.8rem;color:var(--muted);">6 من أصل 10 أزواج وصلت إلى تخفيض 100% في معدل الالتباس</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHORS -->
+<section class="section" id="authors">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">// فريق البحث</div>
+      <h2 class="sec-title">الباحثون والمشرفون</h2>
+      <p class="sec-desc">فريق متعدد المؤسسات يجمع خبرات علوم الحاسب وتقنية المعلومات من ثلاث جامعات مصرية</p>
+    </div>
+
+    <!-- Researchers -->
+    <div class="team-section reveal">
+      <div class="team-label">الباحثون</div>
+      <div class="authors-row">
+        <div class="author-c">
+          <div class="author-av">🔬</div>
+          <h3>حسن شعبان</h3>
+          <div class="role">باحث رئيسي</div>
+          <div class="affils">
+            قسم علوم الحاسب<br>
+            كلية الحاسبات والمعلومات<br>
+            <strong style="color:var(--white);">جامعة المنيا</strong>
+          </div>
+          <div class="emails">
+            <a href="mailto:hassanshaban@mu.edu.eg">hassanshaban@mu.edu.eg</a>
+            <a href="mailto:hassanshahaban@minia.edu.eg">hassanshahaban@minia.edu.eg</a>
+          </div>
+        </div>
+
+        <div class="author-c">
+          <div class="author-av">💻</div>
+          <h3>وليد خضر خضراوي</h3>
+          <div class="role">باحث مشارك · المؤلف المراسل</div>
+          <div class="affils">
+            كلية الحاسبات وتقنية المعلومات<br>
+            <strong style="color:var(--white);">جامعة لوتس — المنيا</strong>
+          </div>
+          <div class="emails">
+            <a href="mailto:waleed.khadroui@lum.edu.eg">waleed.khadroui@lum.edu.eg</a>
+            <a href="mailto:waleed.khadroui@gmail.com">waleed.khadroui@gmail.com</a>
+          </div>
+        </div>
+
+        <div class="author-c">
+          <div class="author-av">🌐</div>
+          <h3>مصطفى السيد</h3>
+          <div class="role">باحث مشارك</div>
+          <div class="affils">
+            كلية الحاسبات والمعلومات<br>
+            <strong style="color:var(--white);">جامعة المنيا</strong><br><br>
+            كلية علوم الحاسب وتقنية المعلومات<br>
+            <strong style="color:var(--white);">EJUST — الإسكندرية</strong>
+          </div>
+          <div class="emails">
+            <a href="mailto:mustafa.al-sayed@mu.edu.eg">mustafa.al-sayed@mu.edu.eg</a>
+            <a href="mailto:mustafa.alsayed@ejust.edu.eg">mustafa.alsayed@ejust.edu.eg</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Supervisors -->
+    <div class="team-section reveal" style="margin-top:2.5rem;">
+      <div class="team-label" style="color:var(--gold);">المشرفون</div>
+      <div class="supervisors-row">
+        <div class="author-c supervisor">
+          <div class="author-av sup">🎓</div>
+          <h3>أ.د. مصطفى السيد</h3>
+          <div class="role sup-role">مشرف مشارك</div>
+          <div class="affils">
+            كلية الحاسبات والمعلومات<br>
+            <strong style="color:var(--white);">جامعة المنيا</strong><br><br>
+            كلية علوم الحاسب وتقنية المعلومات<br>
+            <strong style="color:var(--white);">EJUST — الإسكندرية</strong>
+          </div>
+          <div class="emails">
+            <a href="mailto:mustafa.al-sayed@mu.edu.eg">mustafa.al-sayed@mu.edu.eg</a>
+            <a href="mailto:mustafa.alsayed@ejust.edu.eg">mustafa.alsayed@ejust.edu.eg</a>
+          </div>
+        </div>
+        <div class="author-c supervisor">
+          <div class="author-av sup">🎓</div>
+          <h3>أ.د. حسن شعبان</h3>
+          <div class="role sup-role">مشرف رئيسي</div>
+          <div class="affils">
+            قسم علوم الحاسب<br>
+            كلية الحاسبات والمعلومات<br>
+            <strong style="color:var(--white);">جامعة المنيا</strong>
+          </div>
+          <div class="emails">
+            <a href="mailto:hassanshaban@mu.edu.eg">hassanshaban@mu.edu.eg</a>
+            <a href="mailto:hassanshahaban@minia.edu.eg">hassanshahaban@minia.edu.eg</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CITATIONS -->
+<section class="section" id="citations">
+  <div class="container">
+    <div class="reveal">
+      <div class="sec-tag">// الاقتباس الأكاديمي</div>
+      <h2 class="sec-title">كيف تقتبس هذه الأبحاث؟</h2>
+    </div>
+    <div class="cite-cards reveal">
+      <!-- Crop Citation = Paper 1 -->
+      <div class="cite-card">
+        <button class="copy-btn" onclick="copyCite(1)">نسخ</button>
+        <div class="c-label">BibTeX — البحث الأول · توصية المحاصيل (IJISAE 2025)</div>
+        <div class="cite-code">
+<span class="c-key">@article</span>{<span class="c-val">shaban2025crop</span>,<br>
+&nbsp;<span class="c-key">title</span>={<span class="c-val">A Comparative Study of AI-based Learning Models for Crop Recommendation in Egypt</span>},<br>
+&nbsp;<span class="c-key">author</span>={<span class="c-val">Shaban, Hassan and Khadrawy, Waleed K. and Al-Sayed, Mustafa M.</span>},<br>
+&nbsp;<span class="c-key">journal</span>={<span class="c-val">International Journal of Intelligent Systems and Applications in Engineering</span>},<br>
+&nbsp;<span class="c-key">volume</span>={<span class="c-val">13</span>}, <span class="c-key">number</span>={<span class="c-val">2s</span>},<br>
+&nbsp;<span class="c-key">pages</span>={<span class="c-val">105--126</span>}, <span class="c-key">year</span>={<span class="c-val">2025</span>}<br>
+}
+        </div>
+      </div>
+      <!-- CALIS Citation = Paper 2 -->
+      <div class="cite-card">
+        <button class="copy-btn" onclick="copyCite(2)">نسخ</button>
+        <div class="c-label">BibTeX — البحث الثاني · CALIS (2026)</div>
+        <div class="cite-code">
+<span class="c-key">@article</span>{<span class="c-val">shaban2026calis</span>,<br>
+&nbsp;<span class="c-key">title</span>={<span class="c-val">Reproducible and Explainable Transfer Learning for Sustainable Precision Agriculture</span>},<br>
+&nbsp;<span class="c-key">author</span>={<span class="c-val">Shaban, Hassan and Khadrawy, Waleed K. and Al-Sayed, Mustafa M.</span>},<br>
+&nbsp;<span class="c-key">year</span>={<span class="c-val">2026</span>},<br>
+&nbsp;<span class="c-key">note</span>={<span class="c-val">Minia University; Lotus University in Minia; EJUST Alexandria</span>}<br>
+}
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal" style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="https://ijisae.org/index.php/IJISAE/article/view/7971" target="_blank" class="btn-g" style="font-size:0.85rem;">↗ ورقة IJISAE المنشورة</a>
+      <a href="https://ijisae.org/index.php/IJISAE/article/view/7971/6988" target="_blank" class="btn-o" style="font-size:0.85rem;">⬇ تحميل PDF</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    <strong>حسن شعبان &nbsp;·&nbsp; وليد خضر خضراوي &nbsp;·&nbsp; مصطفى السيد</strong><br>
+    جامعة المنيا &nbsp;·&nbsp; جامعة لوتس &nbsp;·&nbsp; EJUST الإسكندرية<br>
+    <span style="color:rgba(255,255,255,0.15);">جميع الحقوق محفوظة للباحثين — CC BY-SA 4.0</span>
+  </p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('in'), i * 70);
+    }
+  });
+}, {threshold: 0.08});
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+// Active nav highlight
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 200) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+
+// Copy citations
+function copyCite(n) {
+  const texts = {
+    1: `@article{shaban2025crop,
+  title={A Comparative Study of AI-based Learning Models for Crop Recommendation in Egypt},
+  author={Shaban, Hassan and Khadrawy, Waleed K. and Al-Sayed, Mustafa M.},
+  journal={International Journal of Intelligent Systems and Applications in Engineering},
+  volume={13}, number={2s}, pages={105--126}, year={2025}
+}`,
+    2: `@article{shaban2026calis,
+  title={Reproducible and Explainable Transfer Learning for Sustainable Precision Agriculture},
+  author={Shaban, Hassan and Khadrawy, Waleed K. and Al-Sayed, Mustafa M.},
+  year={2026},
+  note={Minia University; Lotus University in Minia; EJUST Alexandria}
+}`
+  };
+  navigator.clipboard.writeText(texts[n]).then(() => {
+    const btns = document.querySelectorAll('.copy-btn');
+    btns[n-1].textContent = '✓ تم النسخ';
+    setTimeout(() => btns[n-1].textContent = 'نسخ', 2000);
+  });
+}
+</script>
+</body>
+</html>
