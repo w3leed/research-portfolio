@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وليد خضراوي | الذكاء الاصطناعي للزراعة المستدامة</title>
-<meta name="description" content="بحثان محكَّمان في الذكاء الاصطناعي للزراعة المصرية: توصية المحاصيل (IJISAE 2025) وتشخيص أمراض أوراق النبات بإطار CALIS (Scientific Reports 2026).">
+<title>وليد خضراوي | رسالة ماجستير في الذكاء الاصطناعي للزراعة المستدامة</title>
+<meta name="description" content="رسالة ماجستير وبحثان محكَّمان في الذكاء الاصطناعي للزراعة المصرية: توصية المحاصيل (IJISAE 2025) وتشخيص أمراض أوراق النبات بإطار CALIS (Scientific Reports 2026).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 4C14 16 8 34 14 50c4 8 12 10 18 10s14-2 18-10c6-16 0-34-18-46z' fill='%232E7D4F'/%3E%3Cpath d='M32 10v50' stroke='%23F6F8F5' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -267,26 +267,95 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
   .bg-heat{display:none}
 }
 @media print{
-  .topbar,.pres-ui,.btn-present,.copy{display:none!important}
+  .topbar,.pres-ui,.btn-present,.btn-lang,.copy{display:none!important}
   .plate{break-inside:avoid;padding:36px 0}
 }
+
+/* ---------- two languages ---------- */
+html[lang="ar"] [data-l="en"],html[lang="en"] [data-l="ar"]{display:none!important}
+.btn-lang{font:inherit;font-size:15px;font-weight:600;cursor:pointer;border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:7px 16px;border-radius:999px;white-space:nowrap}
+.btn-lang:hover{background:var(--leaf-pale)}
+html[lang="en"] h2{max-width:30ch}
+html[lang="en"] .lead{max-width:66ch}
+html[dir="ltr"] .doi,html[dir="ltr"] .term .sym,html[dir="ltr"] .person .mails a{text-align:left}
+html[dir="ltr"] .legend i{background:linear-gradient(to right,#2B5F9E,#5BB6A6,var(--heat-1),var(--heat-2))}
+html[dir="rtl"] .dline{background:linear-gradient(to right,var(--slate),var(--leaf))}
+html[dir="ltr"] .dline{background:linear-gradient(to left,var(--slate),var(--leaf))}
+
+/* ---------- thesis ---------- */
+.sources li .src{color:var(--ink);font-size:inherit}
+.thesis-h{max-width:30ch}
+html[dir="ltr"] .bar .val,html[dir="ltr"] .drow .delta{text-align:right}
+
+.thesis-sub{font-size:21px;color:var(--on-night-muted);margin-top:-6px;max-width:60ch}
+.thesis-alt{font-size:15px;color:var(--on-night-muted);margin-top:8px;direction:ltr;text-align:left}
+html[lang="en"] .thesis-alt{direction:rtl;text-align:right}
+.tmeta{display:grid;grid-template-columns:auto 1.6fr 1.2fr auto;margin-top:30px;border-block:1px solid #2E4C43}
+.tmeta div{padding:16px 22px;border-inline-start:1px solid #2E4C43}
+.tmeta div:first-child{border-inline-start:0;padding-inline-start:0}
+.tmeta dt{font-size:13.5px;font-weight:600;color:#8FD3A8}
+.tmeta dd{font-size:15.5px;color:var(--on-night);line-height:1.6}
+.thesis-cols{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:36px}
+.thesis-cols h3{color:#fff;margin-bottom:14px}
+.rqs,.chapters{list-style:none;display:grid;gap:10px}
+.rqs li{display:grid;grid-template-columns:46px 1fr;gap:4px 12px;font-size:15.5px;line-height:1.6;color:var(--on-night-muted)}
+.rqs li b{color:#8FD3A8;font-size:15px}
+.rqs li small{grid-column:2;font-size:13px;color:#8FD3A8}
+.chapters li{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding-bottom:9px;border-bottom:1px solid #2E4C43;font-size:14.5px;line-height:1.55;color:var(--on-night-muted)}
+.chapters li:last-child{border-bottom:0}
+.chapters li b{display:grid;place-items:center;width:26px;height:26px;margin-top:1px;border-radius:50%;background:#2E4C43;color:#fff;font-size:13.5px;font-weight:600}
+.chapters li strong{display:block;color:var(--on-night);font-weight:600;font-size:15.5px}
+
+/* ---------- conclusions ---------- */
+.stat .to.sm{font-size:40px}
+.outcomes{list-style:none;display:grid;gap:12px}
+.outcomes li{display:grid;grid-template-columns:22px 1fr;gap:10px;color:var(--ink-soft)}
+.outcomes li::before{content:"";width:10px;height:10px;margin-top:11px;border-radius:50%;background:var(--leaf)}
+.outcomes li b{color:var(--ink);font-weight:600}
+.next{background:var(--leaf-pale);border-radius:var(--r-lg);padding:24px 28px}
+.next h3{margin-bottom:10px}
+.next p{color:var(--ink-soft)}
+
+@media (max-width:560px){
+  .topbar .btn-present{display:none}
+  .topbar-in{gap:14px}
+  .equation{font-size:20px}
+}
+@media (max-width:1000px){
+  .tmeta,.thesis-cols{grid-template-columns:1fr}
+  .tmeta div{border-inline-start:0;padding-inline:0;border-top:1px solid #2E4C43}
+  .tmeta div:first-child{border-top:0}
+}
 </style>
+<script>
+(function(){
+  var l = 'ar';
+  try { l = localStorage.getItem('lang') || 'ar'; } catch (e) {}
+  var q = location.search.match(/[?&]lang=(en|ar)\b/);
+  if (q) l = q[1];
+  if (l === 'en') { document.documentElement.lang = 'en'; document.documentElement.dir = 'ltr'; }
+})();
+</script>
 </head>
+
 <body>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="#top">وليد خضراوي</a>
-    <nav class="topnav" aria-label="أقسام الصفحة">
-      <a href="#papers">البحثان</a>
-      <a href="#crop">توصية المحاصيل</a>
+    <a class="brand" href="#top"><span data-l="ar">وليد خضراوي</span><span data-l="en">Waleed K. Khadrawy</span></a>
+    <nav class="topnav">
+      <a href="#thesis"><span data-l="ar">الرسالة</span><span data-l="en">Thesis</span></a>
+      <a href="#papers"><span data-l="ar">البحثان</span><span data-l="en">Papers</span></a>
+      <a href="#crop"><span data-l="ar">توصية المحاصيل</span><span data-l="en">Crops</span></a>
       <a href="#calis">CALIS</a>
-      <a href="#team">الفريق</a>
-      <a href="#cite">الاقتباس</a>
+      <a href="#conclusions"><span data-l="ar">الخلاصة</span><span data-l="en">Conclusions</span></a>
+      <a href="#team"><span data-l="ar">الفريق</span><span data-l="en">Team</span></a>
+      <a href="#cite"><span data-l="ar">الاقتباس</span><span data-l="en">Cite</span></a>
     </nav>
-    <button class="btn-present" type="button" data-present>اعرضها كبرزنتيشن</button>
+    <button class="btn-lang" type="button" data-lang-toggle><span data-l="ar" lang="en">English</span><span data-l="en" lang="ar">عربي</span></button>
+    <button class="btn-present" type="button" data-present><span data-l="ar">اعرضها كبرزنتيشن</span><span data-l="en">Present</span></button>
   </div>
 </header>
 
@@ -297,16 +366,20 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
   <div class="plate-in">
     <div class="hero-grid">
       <div>
-        <h1>من اختيار المحصول إلى تشخيص مرضه</h1>
-        <p class="lead">بحثان محكَّمان في الذكاء الاصطناعي للزراعة المصرية. الأول يرشّح المحصول المناسب لكل منطقة من بيانات التربة والمناخ، والثاني يشخّص أمراض أوراق النبات بنموذج يعتمد على الإصابة نفسها، لا على خلفية الصورة.</p>
+        <h1 data-l="ar">من اختيار المحصول إلى تشخيص مرضه</h1>
+        <h1 data-l="en">From choosing the crop to diagnosing its disease</h1>
+        <p class="lead" data-l="ar">رسالة ماجستير تجمع بحثين محكَّمين في الذكاء الاصطناعي للزراعة المصرية: الأول يرشّح المحصول المناسب لكل منطقة من بيانات التربة والمناخ، والثاني يشخّص أمراض أوراق النبات بنموذج يعتمد على الإصابة نفسها، لا على خلفية الصورة.</p>
+        <p class="lead" data-l="en">A master's thesis that brings together two peer-reviewed papers on AI for Egyptian agriculture: the first recommends the right crop for each region from soil and climate data, and the second diagnoses plant leaf diseases with a model that relies on the lesion itself, not on the image background.</p>
         <div class="byline">
-          <strong>وليد خضر خضراوي</strong>
-          <span>باحث ماجستير، قسم علوم الحاسب، كلية الحاسبات والمعلومات، جامعة المنيا</span>
-          <span>بإشراف أ.د. حسن شعبان وأ.د. مصطفى السيد</span>
+          <strong><span data-l="ar">وليد خضر خضراوي</span><span data-l="en">Waleed K. Khadrawy</span></strong>
+          <span data-l="ar">باحث ماجستير، قسم علوم الحاسب، كلية الحاسبات والمعلومات، جامعة المنيا</span>
+          <span data-l="en">M.Sc. researcher, Department of Computer Science, Faculty of Computers and Information, Minia University</span>
+          <span data-l="ar">بإشراف أ.د. حسن شعبان وأ.د. مصطفى السيد</span>
+          <span data-l="en">Supervised by Prof. Hassan Shaban and Prof. Mustafa Al-Sayed</span>
         </div>
         <div class="actions">
-          <a class="btn solid" href="#papers">استعرض البحثين</a>
-          <button class="btn ghost" type="button" data-present>اعرضها كبرزنتيشن</button>
+          <a class="btn solid" href="#thesis"><span data-l="ar">استعرض الرسالة</span><span data-l="en">Explore the thesis</span></a>
+          <button class="btn ghost" type="button" data-present><span data-l="ar">اعرضها كبرزنتيشن</span><span data-l="en">Present</span></button>
         </div>
       </div>
 
@@ -362,119 +435,183 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
           <path d="M200 400V348" stroke="#2F6B33" stroke-width="6" stroke-linecap="round"/>
         </svg>
         <figcaption>
-          <span>CALIS يدرّب النموذج على أن ينظر إلى الإصابة على الورقة، لا إلى ما حولها.</span>
-          <span class="legend">انتباه أقل <i></i> أعلى</span>
+          <span data-l="ar">CALIS يدرّب النموذج على أن ينظر إلى الإصابة على الورقة، لا إلى ما حولها.</span>
+          <span data-l="en">CALIS trains the model to look at the lesion on the leaf, not at what surrounds it.</span>
+          <span class="legend"><span data-l="ar">انتباه أقل</span><span data-l="en">Less attention</span> <i></i> <span data-l="ar">أعلى</span><span data-l="en">more</span></span>
         </figcaption>
       </figure>
     </div>
   </div>
 </section>
 
-<!-- 2. Papers -->
+<!-- 2. Thesis -->
+<section class="plate dark" id="thesis" data-title="الرسالة">
+  <div class="plate-in">
+    <p class="kicker"><span data-l="ar">رسالة الماجستير</span><span data-l="en">M.Sc. thesis</span></p>
+    <h2 class="thesis-h" data-l="ar">نظم ذكاء اصطناعي متينة وقابلة للتفسير من أجل الزراعة المستدامة</h2>
+    <h2 class="thesis-h" data-l="en">Robust and Explainable Artificial Intelligence Systems for Sustainable Agriculture</h2>
+    <p class="thesis-sub" data-l="ar">من تشخيص أمراض النبات إلى التوصية بالمحاصيل</p>
+    <p class="thesis-sub" data-l="en">From Disease Diagnosis to Crop Recommendation</p>
+
+    <dl class="tmeta">
+      <div><dt><span data-l="ar">الدرجة</span><span data-l="en">Degree</span></dt><dd><span data-l="ar">ماجستير العلوم في علوم الحاسب</span><span data-l="en">Master of Science in Computer Science</span></dd></div>
+      <div><dt><span data-l="ar">الجهة</span><span data-l="en">Institution</span></dt><dd><span data-l="ar">قسم علوم الحاسب، كلية الحاسبات والمعلومات، جامعة المنيا</span><span data-l="en">Department of Computer Science, Faculty of Computers and Information, Minia University</span></dd></div>
+      <div><dt><span data-l="ar">الإشراف</span><span data-l="en">Supervisors</span></dt><dd><span data-l="ar">أ.د. حسن شعبان، أ.د. مصطفى السيد</span><span data-l="en">Prof. Hassan Shaban, Prof. Mustafa Al-Sayed</span></dd></div>
+      <div><dt><span data-l="ar">السنة</span><span data-l="en">Year</span></dt><dd><span class="num">2026</span></dd></div>
+    </dl>
+
+    <div class="thesis-cols">
+      <div>
+        <h3><span data-l="ar">أربعة أسئلة بحثية</span><span data-l="en">Four research questions</span></h3>
+        <ol class="rqs">
+          <li><b><span data-l="ar">س1</span><span data-l="en">RQ1</span></b>
+            <span><span data-l="ar">هل يقدّم نموذج تجميعي مبني على بيانات تربة ومناخ مصرية حقيقية توصيات دقيقة ومتنوعة بالمحاصيل؟</span><span data-l="en">Can an ensemble model built on real Egyptian soil and climate data give accurate and diverse crop recommendations?</span></span>
+            <small><span data-l="ar">الفصل 3</span><span data-l="en">Chapter 3</span></small></li>
+          <li><b><span data-l="ar">س2</span><span data-l="en">RQ2</span></b>
+            <span><span data-l="ar">هل تعتمد نماذج تشخيص الأمراض عالية الدقة على خلفية الصورة، وهل يمكن قياس هذا الاعتماد لا مجرد عرضه؟</span><span data-l="en">Do high-accuracy disease models rely on the image background, and can that reliance be measured rather than only visualized?</span></span>
+            <small><span data-l="ar">الفصلان 4 و5</span><span data-l="en">Chapters 4 and 5</span></small></li>
+          <li><b><span data-l="ar">س3</span><span data-l="en">RQ3</span></b>
+            <span><span data-l="ar">هل تتحول أدوات التفسير إلى قيود تدريب تقلّل الاعتماد على الخلفية دون خسارة في الدقة، وينتقل أثرها إلى بيانات حقلية جديدة؟</span><span data-l="en">Can explainable-AI diagnostics become training constraints that cut background reliance without losing accuracy, and does the effect carry over to unseen field data?</span></span>
+            <small><span data-l="ar">الفصلان 4 و5</span><span data-l="en">Chapters 4 and 5</span></small></li>
+          <li><b><span data-l="ar">س4</span><span data-l="en">RQ4</span></b>
+            <span><span data-l="ar">هل تعمل النماذج الناتجة على أجهزة صغار المزارعين محدودة الموارد، مع الاحتفاظ بتفسيراتها؟</span><span data-l="en">Can the resulting models run on the low-resource devices smallholder farmers have, explanations included?</span></span>
+            <small><span data-l="ar">الفصلان 3 و7</span><span data-l="en">Chapters 3 and 7</span></small></li>
+        </ol>
+      </div>
+      <div>
+        <h3><span data-l="ar">ثمانية فصول</span><span data-l="en">Eight chapters</span></h3>
+        <ol class="chapters">
+          <li><b>1</b><span><strong><span data-l="ar">المقدمة</span><span data-l="en">Introduction</span></strong><span data-l="ar">المشكلة، والأسئلة البحثية الأربعة، والمساهمات</span><span data-l="en">The problem, the four research questions, and the contributions</span></span></li>
+          <li><b>2</b><span><strong><span data-l="ar">الخلفية والدراسات السابقة</span><span data-l="en">Background and related work</span></strong><span data-l="ar">مجموعات البيانات والمقاييس، والفجوة التي تملؤها الرسالة</span><span data-l="en">Datasets, metrics, and the gap this thesis fills</span></span></li>
+          <li><b>3</b><span><strong><span data-l="ar">التوصية بالمحاصيل</span><span data-l="en">Crop recommendation</span></strong><span data-l="ar">بيانات المنيا والبحيرة، وخمس خوارزميات، وتطبيق ثنائي اللغة</span><span data-l="en">Minia and Beheira data, five algorithms, and a bilingual app</span></span></li>
+          <li><b>4</b><span><strong><span data-l="ar">إطار CALIS</span><span data-l="en">The CALIS framework</span></strong><span data-l="ar">القيود الثلاثة، ومؤشر BSI، وإعداد التجارب</span><span data-l="en">The three constraints, the BSI metric, and the experimental setup</span></span></li>
+          <li><b>5</b><span><strong><span data-l="ar">نتائج CALIS</span><span data-l="en">CALIS results</span></strong><span data-l="ar">الدقة، وحساسية الخلفية، والاختبار على ثلاث مجموعات بيانات جديدة</span><span data-l="en">Accuracy, background sensitivity, and tests on three unseen datasets</span></span></li>
+          <li><b>6</b><span><strong><span data-l="ar">مناقشة متكاملة</span><span data-l="en">Integrated discussion</span></strong><span data-l="ar">كيف يكمّل البحثان بعضهما في منظومة واحدة</span><span data-l="en">How the two studies fit into one system</span></span></li>
+          <li><b>7</b><span><strong><span data-l="ar">التشغيل والكفاءة وإعادة الإنتاج</span><span data-l="en">Deployment, efficiency and reproducibility</span></strong><span data-l="ar">النموذج على الموبايل، وثلاث تجارب تدريب مستقلة، وفحص قناع الورقة</span><span data-l="en">The on-device model, three independent seeds, and a leaf-mask audit</span></span></li>
+          <li><b>8</b><span><strong><span data-l="ar">الخلاصة والعمل المستقبلي</span><span data-l="en">Conclusions and future work</span></strong><span data-l="ar">الإجابات، والخطوة التالية: متابعة المرض عبر الزمن</span><span data-l="en">The answers, and the next step: following disease over time</span></span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Papers -->
 <section class="plate alt" id="papers" data-title="البحثان">
   <div class="plate-in">
-    <p class="kicker">البحثان</p>
-    <h2>منظومة واحدة: ماذا نزرع، ثم كيف نحمي الزرع</h2>
-    <p class="lead">البحث الأول يجيب عن سؤال المزارع قبل الزراعة، والثاني يساعده بعد ظهور المرض. كلاهما مبني على بيانات حقيقية ونتائج قابلة لإعادة الإنتاج.</p>
+    <p class="kicker"><span data-l="ar">البحثان</span><span data-l="en">The two papers</span></p>
+    <h2 data-l="ar">منظومة واحدة: ماذا نزرع، ثم كيف نحمي الزرع</h2>
+    <h2 data-l="en">One system: what to plant, then how to protect it</h2>
+    <p class="lead" data-l="ar">البحث الأول يجيب عن سؤال المزارع قبل الزراعة، والثاني يساعده بعد ظهور المرض. كلاهما مبني على بيانات حقيقية ونتائج قابلة لإعادة الإنتاج.</p>
+    <p class="lead" data-l="en">The first paper answers the farmer's question before planting; the second helps once a disease appears. Both rest on real data and reproducible results.</p>
 
     <div class="papers">
       <article class="paper">
         <div class="venue">
-          <span class="status">منشور</span>
+          <span class="status"><span data-l="ar">منشور</span><span data-l="en">Published</span></span>
           <b class="en">IJISAE</b>
           <span>International Journal of Intelligent Systems and Applications in Engineering</span>
-          <span>المجلد 13 (2s)، الصفحات <span class="num">105–126</span>، ديسمبر 2025</span>
+          <span data-l="ar">المجلد 13 (2s)، الصفحات <span class="num">105–126</span>، ديسمبر 2025</span>
+          <span data-l="en">Vol. 13 (2s), pp. <span class="num">105–126</span>, December 2025</span>
         </div>
         <div>
           <p class="title-en en">A Comparative Study of AI-based Learning Models for Crop Recommendation in Egypt</p>
-          <p>نموذج تعلّم تجميعي يرشّح المحاصيل الأنسب لمحافظتي المنيا والبحيرة، من بيانات حقيقية للتربة والمناخ والإنتاج الزراعي، مع مقارنة خمس خوارزميات.</p>
+          <p data-l="ar">نموذج تعلّم تجميعي يرشّح المحاصيل الأنسب لمحافظتي المنيا والبحيرة، من بيانات حقيقية للتربة والمناخ والإنتاج الزراعي، مع مقارنة خمس خوارزميات.</p>
+          <p data-l="en">An ensemble learning model that recommends the best-suited crops for Minia and Beheira governorates from real soil, climate and production data, comparing five algorithms.</p>
           <div class="links">
-            <a class="link" href="https://ijisae.org/index.php/IJISAE/article/view/7971" target="_blank" rel="noopener">اقرأ الورقة</a>
-            <a class="link" href="https://ijisae.org/index.php/IJISAE/article/view/7971/6988" target="_blank" rel="noopener">حمّل PDF</a>
+            <a class="link" href="https://ijisae.org/index.php/IJISAE/article/view/7971" target="_blank" rel="noopener"><span data-l="ar">اقرأ الورقة</span><span data-l="en">Read the paper</span></a>
+            <a class="link" href="https://ijisae.org/index.php/IJISAE/article/view/7971/6988" target="_blank" rel="noopener"><span data-l="ar">حمّل PDF</span><span data-l="en">Download PDF</span></a>
           </div>
         </div>
         <div class="key">
           <span class="big num">100%</span>
-          <small>دقة <span class="en">Random Forest</span> على بيانات الاختبار، و<span class="num">99.69%</span> لـ <span class="en">XGBoost</span></small>
+          <small data-l="ar">دقة <span class="en">Random Forest</span> على بيانات الاختبار، و<span class="num">99.69%</span> لـ <span class="en">XGBoost</span></small>
+          <small data-l="en">Random Forest accuracy on the test set, and <span class="num">99.69%</span> for XGBoost</small>
         </div>
       </article>
 
       <article class="paper">
         <div class="venue">
-          <span class="status accepted">مقبول للنشر</span>
+          <span class="status accepted"><span data-l="ar">مقبول للنشر</span><span data-l="en">Accepted</span></span>
           <b class="en">Scientific Reports</b>
-          <span>مجلة <span class="en">Nature Portfolio</span>، 2026</span>
+          <span data-l="ar">مجلة <span class="en">Nature Portfolio</span>، 2026</span>
+          <span data-l="en">Nature Portfolio journal, 2026</span>
         </div>
         <div>
           <p class="title-en en">CALIS: Confusion-Aware, Lesion-Focused, and Background-Invariant Supervision Guided by Explainable AI for Plant Leaf Disease Recognition</p>
-          <p>إطار تدريب يحوّل تشخيصات الذكاء الاصطناعي القابل للتفسير إلى قيود صريحة أثناء التدريب، فيقلّل اعتماد النموذج على خلفية الصورة ويحافظ على دقته.</p>
+          <p data-l="ar">إطار تدريب يحوّل تشخيصات الذكاء الاصطناعي القابل للتفسير إلى قيود صريحة أثناء التدريب، فيقلّل اعتماد النموذج على خلفية الصورة ويحافظ على دقته.</p>
+          <p data-l="en">A training framework that turns explainable-AI diagnostics into explicit training constraints, reducing the model's reliance on the image background while keeping its accuracy.</p>
           <div class="links">
-            <a class="link" href="https://github.com/w3leed/CALIS-plant-leaf-disease" target="_blank" rel="noopener">الكود على GitHub</a>
-            <a class="link" href="https://doi.org/10.5281/zenodo.20877510" target="_blank" rel="noopener">الأرشيف على Zenodo</a>
+            <a class="link" href="https://github.com/w3leed/CALIS-plant-leaf-disease" target="_blank" rel="noopener"><span data-l="ar">الكود على GitHub</span><span data-l="en">Code on GitHub</span></a>
+            <a class="link" href="https://doi.org/10.5281/zenodo.20877510" target="_blank" rel="noopener"><span data-l="ar">الأرشيف على Zenodo</span><span data-l="en">Archive on Zenodo</span></a>
           </div>
           <p class="doi" dir="ltr">DOI: 10.1038/s41598-026-84733-3</p>
         </div>
         <div class="key">
           <span class="big num">−88.2%</span>
-          <small>انخفاض حساسية النموذج للخلفية، مع دقة <span class="num">96.9%</span></small>
+          <small data-l="ar">انخفاض حساسية النموذج للخلفية، مع دقة <span class="num">96.9%</span></small>
+          <small data-l="en">Drop in background sensitivity, at <span class="num">96.9%</span> accuracy</small>
         </div>
       </article>
     </div>
   </div>
 </section>
 
-<!-- 3. Crop data -->
+<!-- 4. Crop data -->
 <section class="plate" id="crop" data-title="توصية المحاصيل: البيانات">
   <div class="plate-in">
-    <p class="kicker">البحث الأول: توصية المحاصيل</p>
-    <h2>بيانات حقيقية من حقول المنيا والبحيرة</h2>
-    <p class="lead">بدل البيانات المولَّدة التي تعتمد عليها دراسات كثيرة، جُمعت القراءات من جهات رسمية، ثم وُسّعت بعناية لتبقى كل عينة مقبولة زراعيًا.</p>
+    <p class="kicker"><span data-l="ar">البحث الأول: توصية المحاصيل</span><span data-l="en">Paper 1: crop recommendation</span></p>
+    <h2 data-l="ar">بيانات حقيقية من حقول المنيا والبحيرة</h2>
+    <h2 data-l="en">Real data from the fields of Minia and Beheira</h2>
+    <p class="lead" data-l="ar">بدل البيانات المولَّدة التي تعتمد عليها دراسات كثيرة، جُمعت القراءات من جهات رسمية، ثم وُسّعت بعناية لتبقى كل عينة مقبولة زراعيًا.</p>
+    <p class="lead" data-l="en">Instead of the synthetic data many studies rely on, the readings came from official sources, then were carefully expanded so that every sample stays agronomically plausible.</p>
 
     <div class="flow">
-      <div class="step"><b class="num">2,400</b><span>قراءة حقيقية لـ 24 محصولًا، 100 لكل محصول</span></div>
-      <div class="step"><b class="en">SMOTE</b><span>توسيع البيانات، مع نطاقات محددة لكل محصول تضمن أن العينة واقعية</span></div>
-      <div class="step"><b class="num">12,000</b><span>عينة متوازنة، 500 لكل محصول</span></div>
-      <div class="step"><b class="num">70 / 30</b><span>تقسيم للتدريب والاختبار بعد ترميز المتغيرات وتوحيد مقاييسها</span></div>
+      <div class="step"><b class="num">2,400</b><span data-l="ar">قراءة حقيقية لـ 24 محصولًا، 100 لكل محصول</span><span data-l="en">real readings for 24 crops, 100 per crop</span></div>
+      <div class="step"><b class="en">SMOTE</b><span data-l="ar">توسيع البيانات، مع نطاقات محددة لكل محصول تضمن أن العينة واقعية</span><span data-l="en">oversampling, with per-crop ranges that keep every sample realistic</span></div>
+      <div class="step"><b class="num">12,000</b><span data-l="ar">عينة متوازنة، 500 لكل محصول</span><span data-l="en">balanced samples, 500 per crop</span></div>
+      <div class="step"><b class="num">70 / 30</b><span data-l="ar">تقسيم للتدريب والاختبار بعد ترميز المتغيرات وتوحيد مقاييسها</span><span data-l="en">train/test split after encoding and scaling the features</span></div>
     </div>
 
     <div class="two">
       <div>
-        <h3>مصادر البيانات</h3>
+        <h3><span data-l="ar">مصادر البيانات</span><span data-l="en">Data sources</span></h3>
         <ul class="sources">
-          <li>الهيئة العامة للأرصاد الجوية<span>محطة أرصاد المنيا</span></li>
-          <li>وزارة الزراعة واستصلاح الأراضي<span>بيانات مديرية المنيا</span></li>
-          <li>الجهاز المركزي للتعبئة العامة والإحصاء<span>إحصاءات الإنتاج</span></li>
-          <li><span class="en" style="color:var(--ink);font-size:inherit">NASA</span><span>بيانات مناخية</span></li>
+          <li><span class="src" data-l="ar">الهيئة العامة للأرصاد الجوية</span><span class="src" data-l="en">Egyptian Meteorological Authority</span><span><span data-l="ar">محطة أرصاد المنيا</span><span data-l="en">Minia weather station</span></span></li>
+          <li><span class="src" data-l="ar">وزارة الزراعة واستصلاح الأراضي</span><span class="src" data-l="en">Ministry of Agriculture and Land Reclamation</span><span><span data-l="ar">بيانات مديرية المنيا</span><span data-l="en">Minia directorate records</span></span></li>
+          <li><span class="src" data-l="ar">الجهاز المركزي للتعبئة العامة والإحصاء</span><span class="src" data-l="en">CAPMAS, Egypt's statistics agency</span><span><span data-l="ar">إحصاءات الإنتاج</span><span data-l="en">Production statistics</span></span></li>
+          <li><span class="src en">NASA</span><span><span data-l="ar">بيانات مناخية</span><span data-l="en">Climate data</span></span></li>
         </ul>
       </div>
       <div>
-        <h3>ما يدخل إلى النموذج</h3>
-        <p class="note">عناصر التربة والمناخ، ونوع التربة الذي يصنّفه نموذج <span class="en">CNN</span> من صور التربة إلى سوداء وطينية وحمراء.</p>
+        <h3><span data-l="ar">ما يدخل إلى النموذج</span><span data-l="en">What goes into the model</span></h3>
+        <p class="note" data-l="ar">عناصر التربة والمناخ، ونوع التربة الذي يصنّفه نموذج <span class="en">CNN</span> من صور التربة إلى سوداء وطينية وحمراء.</p>
+        <p class="note" data-l="en">Soil nutrients and climate readings, plus the soil type, which a CNN classifies from soil photos as black, clay or red.</p>
         <div class="chips">
-          <span class="chip">النيتروجين <span class="en">N</span></span>
-          <span class="chip">الفوسفور <span class="en">P</span></span>
-          <span class="chip">البوتاسيوم <span class="en">K</span></span>
-          <span class="chip">درجة الحموضة <span class="en">pH</span></span>
-          <span class="chip">درجة الحرارة</span>
-          <span class="chip">الرطوبة</span>
-          <span class="chip">الأمطار</span>
-          <span class="chip">نوع التربة</span>
+          <span class="chip"><span data-l="ar">النيتروجين</span><span data-l="en">Nitrogen</span> <span class="en">N</span></span>
+          <span class="chip"><span data-l="ar">الفوسفور</span><span data-l="en">Phosphorus</span> <span class="en">P</span></span>
+          <span class="chip"><span data-l="ar">البوتاسيوم</span><span data-l="en">Potassium</span> <span class="en">K</span></span>
+          <span class="chip"><span data-l="ar">درجة الحموضة</span><span data-l="en">Acidity</span> <span class="en">pH</span></span>
+          <span class="chip"><span data-l="ar">درجة الحرارة</span><span data-l="en">Temperature</span></span>
+          <span class="chip"><span data-l="ar">الرطوبة</span><span data-l="en">Humidity</span></span>
+          <span class="chip"><span data-l="ar">الأمطار</span><span data-l="en">Rainfall</span></span>
+          <span class="chip"><span data-l="ar">نوع التربة</span><span data-l="en">Soil type</span></span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 4. Crop results -->
+<!-- 5. Crop results -->
 <section class="plate alt" id="crop-results" data-title="توصية المحاصيل: النتائج">
   <div class="plate-in">
-    <p class="kicker">البحث الأول: النتائج</p>
-    <h2>دقة شبه كاملة، وأثر ظاهر في الحقل</h2>
+    <p class="kicker"><span data-l="ar">البحث الأول: النتائج</span><span data-l="en">Paper 1: results</span></p>
+    <h2 data-l="ar">دقة شبه كاملة، وأثر ظاهر في الحقل</h2>
+    <h2 data-l="en">Near-perfect accuracy, and a visible effect in the field</h2>
 
     <div class="two">
       <div>
-        <p class="chart-title">دقة الخوارزميات على بيانات الاختبار</p>
-        <p class="chart-sub">خمس خوارزميات على نفس البيانات ونفس التقسيم</p>
+        <p class="chart-title"><span data-l="ar">دقة الخوارزميات على بيانات الاختبار</span><span data-l="en">Test-set accuracy of each algorithm</span></p>
+        <p class="chart-sub"><span data-l="ar">خمس خوارزميات على نفس البيانات ونفس التقسيم</span><span data-l="en">Five algorithms on the same data and the same split</span></p>
         <div class="bars">
           <div class="bar win"><span class="label en">Random Forest</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="val num">100%</span></div>
           <div class="bar win"><span class="label en">XGBoost</span><div class="track"><div class="fill" style="width:99.69%"></div></div><span class="val num">99.69%</span></div>
@@ -485,29 +622,31 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
       </div>
 
       <div>
-        <p class="chart-title">إنتاج الفلفل (طن للفدان)</p>
-        <p class="chart-sub">توصيات النموذج في تجارب ميدانية بالمنيا، مقارنة بأرقام وزارة الزراعة لعام 2022</p>
+        <p class="chart-title"><span data-l="ar">إنتاج الفلفل (طن للفدان)</span><span data-l="en">Pepper yield (tons per feddan)</span></p>
+        <p class="chart-sub"><span data-l="ar">توصيات النموذج في تجارب ميدانية بالمنيا، مقارنة بأرقام وزارة الزراعة لعام 2022</span><span data-l="en">The model's recommendations in field trials in Minia, against Ministry of Agriculture figures for 2022</span></p>
         <div class="field">
           <div class="col"><b class="num">18</b><div class="pillar" style="height:64px"></div></div>
           <div class="col"><b class="num">44</b><div class="pillar" style="height:156px"></div></div>
           <div class="col win"><b class="num">48</b><div class="pillar" style="height:170px"></div></div>
         </div>
         <div class="field-labels">
-          <span>زراعة مكشوفة</span>
-          <span>زراعة محمية</span>
-          <span><b>بتوصية النموذج</b></span>
+          <span><span data-l="ar">زراعة مكشوفة</span><span data-l="en">Open field</span></span>
+          <span><span data-l="ar">زراعة محمية</span><span data-l="en">Greenhouse</span></span>
+          <span><b><span data-l="ar">بتوصية النموذج</span><span data-l="en">With the model's advice</span></b></span>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 5. CALIS method -->
+<!-- 6. CALIS method -->
 <section class="plate dark" id="calis" data-title="CALIS: الفكرة">
   <div class="plate-in">
-    <p class="kicker">البحث الثاني: CALIS</p>
-    <h2>دقة عالية لا تكفي إذا كان النموذج ينظر إلى الخلفية</h2>
-    <p class="lead">نماذج تشخيص أمراض النبات تحقق دقة عالية في صور المعمل، لكنها قد تتعلم من الخلفية بدل الإصابة، فيضعف أداؤها في الحقل. CALIS يضيف إلى التدريب ثلاثة قيود مأخوذة مباشرة من أدوات التفسير.</p>
+    <p class="kicker"><span data-l="ar">البحث الثاني: CALIS</span><span data-l="en">Paper 2: CALIS</span></p>
+    <h2 data-l="ar">دقة عالية لا تكفي إذا كان النموذج ينظر إلى الخلفية</h2>
+    <h2 data-l="en">High accuracy is not enough if the model is looking at the background</h2>
+    <p class="lead" data-l="ar">نماذج تشخيص أمراض النبات تحقق دقة عالية في صور المعمل، لكنها قد تتعلم من الخلفية بدل الإصابة، فيضعف أداؤها في الحقل. CALIS يضيف إلى التدريب ثلاثة قيود مأخوذة مباشرة من أدوات التفسير.</p>
+    <p class="lead" data-l="en">Plant disease models reach high accuracy on lab images, but they can learn from the background instead of the lesion, and then fall short in the field. CALIS adds three constraints to training, taken directly from explanation tools.</p>
 
     <p class="equation"><span class="t">L<sub>CALIS</sub> = </span><span class="t ce">L<sub>CE</sub></span><span class="t"> + λ<sub>att</sub>L<sub>att</sub></span><span class="t"> + λ<sub>bg</sub>L<sub>bg</sub></span><span class="t"> + λ<sub>conf</sub>L<sub>conf</sub></span></p>
     <p class="eq-meta">ResNet50 (ImageNet), Adam, 20 epochs, λ = 0.5 for all three terms, margin m = 1.0, seed 42</p>
@@ -515,56 +654,64 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
     <div class="terms">
       <div class="term">
         <p class="sym">L<sub>att</sub></p>
-        <h3>التركيز على الورقة</h3>
-        <p>يعاقب النموذج عندما ينتشر انتباهه في خريطة <span class="en">Grad-CAM</span> خارج الورقة، باستخدام قناع للورقة مبني من ألوان أركان الصورة.</p>
+        <h3><span data-l="ar">التركيز على الورقة</span><span data-l="en">Focus on the leaf</span></h3>
+        <p data-l="ar">يعاقب النموذج عندما ينتشر انتباهه في خريطة <span class="en">Grad-CAM</span> خارج الورقة، باستخدام قناع للورقة مبني من ألوان أركان الصورة.</p>
+        <p data-l="en">Penalizes the model when its Grad-CAM attention spreads outside the leaf, using a leaf mask built from the colours of the image corners.</p>
       </div>
       <div class="term">
         <p class="sym">L<sub>bg</sub></p>
-        <h3>الثبات مع تغيّر الخلفية</h3>
-        <p>نستبدل خلفية الصورة بضوضاء عشوائية ونترك الورقة كما هي، ثم نُلزم النموذج بنفس التوقع في النسختين عبر <span class="en nw">KL divergence</span>. هذا الجزء هو المحرّك الأساسي للتحسن.</p>
+        <h3><span data-l="ar">الثبات مع تغيّر الخلفية</span><span data-l="en">Stable when the background changes</span></h3>
+        <p data-l="ar">نستبدل خلفية الصورة بضوضاء عشوائية ونترك الورقة كما هي، ثم نُلزم النموذج بنفس التوقع في النسختين عبر <span class="en nw">KL divergence</span>. هذا الجزء هو المحرّك الأساسي للتحسن.</p>
+        <p data-l="en">We replace the background with random noise, keep the leaf as it is, and require the same prediction for both versions through a <span class="nw">KL divergence</span> term. This term drives most of the gain.</p>
       </div>
       <div class="term">
         <p class="sym">L<sub>conf</sub></p>
-        <h3>الفصل بين الأمراض المتشابهة</h3>
-        <p>يستخرج أزواج الأمراض الأكثر التباسًا من مصفوفة الأخطاء، ويفرض هامش فصل صريحًا بينها.</p>
+        <h3><span data-l="ar">الفصل بين الأمراض المتشابهة</span><span data-l="en">Separating look-alike diseases</span></h3>
+        <p data-l="ar">يستخرج أزواج الأمراض الأكثر التباسًا من مصفوفة الأخطاء، ويفرض هامش فصل صريحًا بينها.</p>
+        <p data-l="en">Finds the most-confused disease pairs in the confusion matrix and enforces an explicit margin between them.</p>
       </div>
     </div>
 
     <div class="bsi">
-      <b>مؤشر <span class="en">BSI</span></b>
-      <p>مؤشر حساسية الخلفية: يقيس كم يتغير احتمال التشخيص الصحيح عندما نغيّر الخلفية فقط ونترك الورقة. كلما قلّ، كان القرار مبنيًا على الورقة نفسها.</p>
+      <b><span data-l="ar">مؤشر <span class="en">BSI</span></span><span data-l="en">The BSI metric</span></b>
+      <p data-l="ar">مؤشر حساسية الخلفية: يقيس كم يتغير احتمال التشخيص الصحيح عندما نغيّر الخلفية فقط ونترك الورقة. كلما قلّ، كان القرار مبنيًا على الورقة نفسها.</p>
+      <p data-l="en">The Background Sensitivity Index measures how much the probability of the correct diagnosis changes when only the background changes and the leaf stays the same. The lower it is, the more the decision rests on the leaf itself.</p>
     </div>
   </div>
 </section>
 
-<!-- 6. CALIS results -->
+<!-- 7. CALIS results -->
 <section class="plate" id="calis-results" data-title="CALIS: النتائج">
   <div class="plate-in">
-    <p class="kicker">البحث الثاني: النتائج على <span class="en">PlantVillage</span> (15 فئة)</p>
-    <h2>اعتماد أقل على الخلفية، بدون خسارة في الدقة</h2>
+    <p class="kicker"><span data-l="ar">البحث الثاني: النتائج على <span class="en">PlantVillage</span> (15 فئة)</span><span data-l="en">Paper 2: results on PlantVillage (15 classes)</span></p>
+    <h2 data-l="ar">اعتماد أقل على الخلفية، بدون خسارة في الدقة</h2>
+    <h2 data-l="en">Less reliance on the background, with no loss of accuracy</h2>
 
     <div class="stats">
       <div class="stat">
-        <p class="from">من <span class="num">0.680</span></p>
+        <p class="from"><span data-l="ar">من</span><span data-l="en">from</span> <span class="num">0.680</span></p>
         <p class="to num">0.081</p>
-        <p class="what">متوسط <em>BSI</em>، انخفاض <span class="num">88.2%</span>، <span class="en nw">Wilcoxon p &lt; 0.001</span></p>
+        <p class="what" data-l="ar">متوسط <em>BSI</em>، انخفاض <span class="num">88.2%</span>، <span class="en nw">Wilcoxon p &lt; 0.001</span></p>
+        <p class="what" data-l="en">Mean <em>BSI</em>, an <span class="num">88.2%</span> drop, <span class="nw">Wilcoxon p &lt; 0.001</span></p>
       </div>
       <div class="stat">
-        <p class="from">من <span class="num">96.3%</span></p>
+        <p class="from"><span data-l="ar">من</span><span data-l="en">from</span> <span class="num">96.3%</span></p>
         <p class="to num">96.9%</p>
-        <p class="what"><em>الدقة</em> على بيانات الاختبار</p>
+        <p class="what" data-l="ar"><em>الدقة</em> على بيانات الاختبار</p>
+        <p class="what" data-l="en">Test-set <em>accuracy</em></p>
       </div>
       <div class="stat">
-        <p class="from">من <span class="num">0.961</span></p>
+        <p class="from"><span data-l="ar">من</span><span data-l="en">from</span> <span class="num">0.961</span></p>
         <p class="to num">0.969</p>
-        <p class="what"><em class="en">Macro-F1</em> عبر الفئات الخمس عشرة</p>
+        <p class="what" data-l="ar"><em class="en">Macro-F1</em> عبر الفئات الخمس عشرة</p>
+        <p class="what" data-l="en"><em>Macro-F1</em> across the fifteen classes</p>
       </div>
     </div>
 
     <div class="two">
       <div>
-        <p class="chart-title">حساسية الخلفية لكل نموذج (<span class="en">BSI</span>، الأقل أفضل)</p>
-        <p class="chart-sub">اخترنا <span class="en">ResNet50</span> لأنه الأعلى دقة والأكثر اعتمادًا على الخلفية، أي صاحب أكبر مساحة للتحسين</p>
+        <p class="chart-title"><span data-l="ar">حساسية الخلفية لكل نموذج (<span class="en">BSI</span>، الأقل أفضل)</span><span data-l="en">Background sensitivity per model (BSI, lower is better)</span></p>
+        <p class="chart-sub"><span data-l="ar">اخترنا <span class="en">ResNet50</span> لأنه الأعلى دقة والأكثر اعتمادًا على الخلفية، أي صاحب أكبر مساحة للتحسين</span><span data-l="en">We chose ResNet50 because it was the most accurate and the most background-dependent, so it had the most room to improve</span></p>
         <div class="bars">
           <div class="bar"><span class="label en">ResNet50</span><div class="track"><div class="fill" style="width:90.7%"></div></div><span class="val num">0.680</span></div>
           <div class="bar"><span class="label en">MobileNetV2</span><div class="track"><div class="fill" style="width:64.9%"></div></div><span class="val num">0.487</span></div>
@@ -573,10 +720,10 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
         </div>
       </div>
       <div>
-        <p class="chart-title">أبرز التحسينات في أزواج الالتباس</p>
-        <p class="chart-sub">نسبة الخطأ بين كل مرضين، من أعلى عشرة أزواج في البحث</p>
+        <p class="chart-title"><span data-l="ar">أبرز التحسينات في أزواج الالتباس</span><span data-l="en">Largest gains on confused pairs</span></p>
+        <p class="chart-sub"><span data-l="ar">نسبة الخطأ بين كل مرضين، من أعلى عشرة أزواج في البحث</span><span data-l="en">Error rate between two diseases, from the paper's top ten pairs</span></p>
         <table class="pairs">
-          <thead><tr><th>الفئة الحقيقية ← المتوقعة</th><th>قبل</th><th>بعد</th></tr></thead>
+          <thead><tr><th><span data-l="ar">الفئة الحقيقية ← المتوقعة</span><span data-l="en">True class → predicted</span></th><th><span data-l="ar">قبل</span><span data-l="en">Before</span></th><th><span data-l="ar">بعد</span><span data-l="en">After</span></th></tr></thead>
           <tbody>
             <tr><td class="pair">Tomato Early blight → Tomato Late blight</td><td class="n">5.33%</td><td class="n good">1.33%</td></tr>
             <tr><td class="pair">Tomato Early blight → Tomato Bacterial spot</td><td class="n">2.00%</td><td class="n good">0%</td></tr>
@@ -590,20 +737,22 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
   </div>
 </section>
 
-<!-- 7. Transfer -->
+<!-- 8. Transfer -->
 <section class="plate alt" id="transfer" data-title="CALIS: بيانات لم يرها النموذج">
   <div class="plate-in">
-    <p class="kicker">البحث الثاني: الاختبار خارج بيانات التدريب</p>
-    <h2>التحسن انتقل إلى ثلاث مجموعات بيانات لم يرها النموذج</h2>
-    <p class="lead">بدون أي إعادة تدريب، طُبّق النموذج على صور حقلية ومختلطة من مجموعات أخرى. هذا هو الدليل الأساسي على أن تقليل الاعتماد على الخلفية ليس خاصًا ببيانات التدريب.</p>
+    <p class="kicker"><span data-l="ar">البحث الثاني: الاختبار خارج بيانات التدريب</span><span data-l="en">Paper 2: beyond the training data</span></p>
+    <h2 data-l="ar">التحسن انتقل إلى ثلاث مجموعات بيانات لم يرها النموذج</h2>
+    <h2 data-l="en">The gain carried over to three datasets the model never saw</h2>
+    <p class="lead" data-l="ar">بدون أي إعادة تدريب، طُبّق النموذج على صور حقلية ومختلطة من مجموعات أخرى. هذا هو الدليل الأساسي على أن تقليل الاعتماد على الخلفية ليس خاصًا ببيانات التدريب.</p>
+    <p class="lead" data-l="en">With no retraining, the model was applied to field and mixed images from other datasets. This is the main evidence that the lower background reliance is not specific to the training data.</p>
 
     <div class="two">
       <div>
-        <p class="chart-title">حساسية الخلفية <span class="en">BSI</span> قبل وبعد CALIS</p>
-        <p class="chart-sub">الأقل أفضل</p>
+        <p class="chart-title"><span data-l="ar">حساسية الخلفية <span class="en">BSI</span> قبل وبعد CALIS</span><span data-l="en">Background sensitivity (BSI) before and after CALIS</span></p>
+        <p class="chart-sub"><span data-l="ar">الأقل أفضل</span><span data-l="en">Lower is better</span></p>
         <div class="dumb">
           <div class="drow">
-            <span class="name en">PlantDoc<small>صور حقلية</small></span>
+            <span class="name"><span class="en">PlantDoc</span><small><span data-l="ar">صور حقلية</span><span data-l="en">field images</span></small></span>
             <div class="dtrack">
               <div class="dline" style="inset-inline-start:58.5%;width:28.75%"></div>
               <span class="dot calis" style="inset-inline-start:58.5%"><span class="num">0.468</span></span>
@@ -612,7 +761,7 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
             <span class="delta num">−33%</span>
           </div>
           <div class="drow">
-            <span class="name en">RoCoLe<small>صور حقلية</small></span>
+            <span class="name"><span class="en">RoCoLe</span><small><span data-l="ar">صور حقلية</span><span data-l="en">field images</span></small></span>
             <div class="dtrack">
               <div class="dline" style="inset-inline-start:59.25%;width:31.13%"></div>
               <span class="dot calis" style="inset-inline-start:59.25%"><span class="num">0.474</span></span>
@@ -621,7 +770,7 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
             <span class="delta num">−34%</span>
           </div>
           <div class="drow">
-            <span class="name en">BRACOL<small>صور مختلطة</small></span>
+            <span class="name"><span class="en">BRACOL</span><small><span data-l="ar">صور مختلطة</span><span data-l="en">mixed images</span></small></span>
             <div class="dtrack">
               <div class="dline" style="inset-inline-start:30.75%;width:45.5%"></div>
               <span class="dot calis" style="inset-inline-start:30.75%"><span class="num">0.246</span></span>
@@ -630,80 +779,133 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
             <span class="delta num">−60%</span>
           </div>
         </div>
-        <div class="dkey"><span><i style="background:var(--slate)"></i>النموذج الأساسي</span><span><i style="background:var(--leaf)"></i>CALIS</span></div>
+        <div class="dkey"><span><i style="background:var(--slate)"></i><span data-l="ar">النموذج الأساسي</span><span data-l="en">Baseline</span></span><span><i style="background:var(--leaf)"></i>CALIS</span></div>
       </div>
       <div>
         <div class="stats" style="grid-template-columns:1fr;margin-top:0">
           <div class="stat" style="padding-inline:0">
-            <p class="from">من <span class="num">0.459</span></p>
+            <p class="from"><span data-l="ar">من</span><span data-l="en">from</span> <span class="num">0.459</span></p>
             <p class="to num">0.549</p>
-            <p class="what"><em class="en">Macro-F1</em> على <span class="en">PlantDoc</span>، أي توازن أفضل بين الفئات في الصور الحقلية</p>
+            <p class="what" data-l="ar"><em class="en">Macro-F1</em> على <span class="en">PlantDoc</span>، أي توازن أفضل بين الفئات في الصور الحقلية</p>
+            <p class="what" data-l="en"><em>Macro-F1</em> on PlantDoc, a better balance across classes on field images</p>
           </div>
         </div>
-        <p class="note" style="margin-top:18px">المجموعات: <span class="en">PlantDoc</span> (أمراض محاصيل متعددة)، و<span class="en">RoCoLe</span> و<span class="en">BRACOL</span> (أوراق البن). التقييم بنظام سليم مقابل مصاب.</p>
+        <p class="note" style="margin-top:18px" data-l="ar">المجموعات: <span class="en">PlantDoc</span> (أمراض محاصيل متعددة)، و<span class="en">RoCoLe</span> و<span class="en">BRACOL</span> (أوراق البن). التقييم بنظام سليم مقابل مصاب.</p>
+        <p class="note" style="margin-top:18px" data-l="en">Datasets: PlantDoc (diseases of several crops), RoCoLe and BRACOL (coffee leaves). Evaluated as healthy versus diseased.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 8. Deployment -->
+<!-- 9. Deployment -->
 <section class="plate dark" id="deploy" data-title="من البحث إلى الموبايل">
   <div class="plate-in">
-    <p class="kicker">البحث الثاني: التطبيق</p>
-    <h2>نموذج يعمل على الموبايل بدون إنترنت</h2>
+    <p class="kicker"><span data-l="ar">البحث الثاني: التطبيق</span><span data-l="en">Paper 2: the app</span></p>
+    <h2 data-l="ar">نموذج يعمل على الموبايل بدون إنترنت</h2>
+    <h2 data-l="en">A model that runs on a phone, offline</h2>
 
     <div class="deploy">
       <div>
         <div class="specs">
-          <div class="spec"><b class="num">23.97</b><span>ميجابايت حجم نموذج <span class="en">TFLite</span></span></div>
-          <div class="spec"><b class="num">183.6</b><span>ملّي ثانية للصورة على المعالج</span></div>
-          <div class="spec"><b class="num">5.4</b><span>صورة في الثانية</span></div>
+          <div class="spec"><b class="num">23.97</b><span data-l="ar">ميجابايت حجم نموذج <span class="en">TFLite</span></span><span data-l="en">MB, size of the TFLite model</span></div>
+          <div class="spec"><b class="num">183.6</b><span data-l="ar">ملّي ثانية للصورة على المعالج</span><span data-l="en">ms per image on the CPU</span></div>
+          <div class="spec"><b class="num">5.4</b><span data-l="ar">صورة في الثانية</span><span data-l="en">images per second</span></div>
         </div>
-        <p class="note" style="margin-top:16px">قياسات مفسّر <span class="en">TensorFlow Lite</span> بعد ضغط النموذج، على المعالج فقط وبدون تسريع.</p>
+        <p class="note" style="margin-top:16px" data-l="ar">قياسات مفسّر <span class="en">TensorFlow Lite</span> بعد ضغط النموذج، على المعالج فقط وبدون تسريع.</p>
+        <p class="note" style="margin-top:16px" data-l="en">TensorFlow Lite interpreter measurements after compressing the model, CPU only, with no acceleration.</p>
       </div>
       <div>
-        <h3>تطبيق «Healthy Plant» على أندرويد</h3>
+        <h3 data-l="ar">تطبيق «Healthy Plant» على أندرويد</h3>
+        <h3 data-l="en">The “Healthy Plant” Android app</h3>
         <ul class="features">
-          <li><span><b>تشخيص من صورة واحدة</b> بالكاميرا أو من المعرض، لأوراق الطماطم والبطاطس والفلفل.</span></li>
-          <li><span><b>خريطة توضيحية</b> تبيّن الجزء الذي اعتمد عليه النموذج في الورقة.</span></li>
-          <li><span><b>درجة ثقة ونصائح</b> للعلاج والوقاية، مع قراءة النتيجة بالصوت.</span></li>
-          <li><span><b>قابل لإعادة الإنتاج</b>: الكود والتقسيم الثابت للبيانات والأوزان منشورة على GitHub وZenodo، مع حزمة من 36 حالة لمراجعة الخبراء.</span></li>
+          <li><span data-l="ar"><b>تشخيص من صورة واحدة</b> بالكاميرا أو من المعرض، لأوراق الطماطم والبطاطس والفلفل.</span><span data-l="en"><b>Diagnosis from a single photo</b>, from the camera or the gallery, for tomato, potato and pepper leaves.</span></li>
+          <li><span data-l="ar"><b>خريطة توضيحية</b> تبيّن الجزء الذي اعتمد عليه النموذج في الورقة.</span><span data-l="en"><b>An explanation map</b> showing which part of the leaf the model relied on.</span></li>
+          <li><span data-l="ar"><b>درجة ثقة ونصائح</b> للعلاج والوقاية، مع قراءة النتيجة بالصوت.</span><span data-l="en"><b>A confidence score and advice</b> on treatment and prevention, with the result read aloud.</span></li>
+          <li><span data-l="ar"><b>قابل لإعادة الإنتاج</b>: الكود والتقسيم الثابت للبيانات والأوزان منشورة على GitHub وZenodo، مع حزمة من 36 حالة لمراجعة الخبراء.</span><span data-l="en"><b>Reproducible</b>: the code, the fixed data split and the weights are on GitHub and Zenodo, with a 36-case pack for expert review.</span></li>
         </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 9. Team -->
+<!-- 10. Conclusions -->
+<section class="plate alt" id="conclusions" data-title="الخلاصة">
+  <div class="plate-in">
+    <p class="kicker"><span data-l="ar">الخلاصة والخطوة التالية</span><span data-l="en">Conclusions and next steps</span></p>
+    <h2 data-l="ar">أربعة أسئلة، وأربع إجابات</h2>
+    <h2 data-l="en">Four questions, four answers</h2>
+
+    <div class="stats">
+      <div class="stat">
+        <p class="from"><span data-l="ar">ثبات الدقة</span><span data-l="en">Stable accuracy</span></p>
+        <p class="to sm num">0.972 ± 0.007</p>
+        <p class="what"><span data-l="ar">الدقة عبر ثلاث تجارب تدريب مستقلة</span><span data-l="en">Accuracy across three independent training seeds</span></p>
+      </div>
+      <div class="stat">
+        <p class="from"><span data-l="ar">ثبات حساسية الخلفية</span><span data-l="en">Stable background sensitivity</span></p>
+        <p class="to sm num">0.063 ± 0.015</p>
+        <p class="what"><span data-l="ar">متوسط <em class="en">BSI</em> عبر نفس التجارب، وأعلى قيمة <span class="num">0.081</span></span><span data-l="en">Mean <em>BSI</em> across the same seeds, never above <span class="num">0.081</span></span></p>
+      </div>
+      <div class="stat">
+        <p class="from"><span data-l="ar">جودة قناع الورقة</span><span data-l="en">Leaf-mask quality</span></p>
+        <p class="to sm num">0.065 / 0.732</p>
+        <p class="what"><span data-l="ar">قيمة القناع في الأركان مقابل المركز: الخلفية مستبعدة والورقة محفوظة</span><span data-l="en">Mask value in the corners vs the centre: background out, leaf kept</span></p>
+      </div>
+    </div>
+
+    <div class="two">
+      <ul class="outcomes">
+        <li><span data-l="ar"><b>س1، نعم:</b> نموذج تجميعي على بيانات مصرية حقيقية وصل إلى <span class="num">100%</span> مع <span class="en">Random Forest</span>، ويرشّح محاصيل متنوعة لكل منطقة.</span><span data-l="en"><b>RQ1, yes:</b> an ensemble model on real Egyptian data reached <span class="num">100%</span> with Random Forest and recommends a varied set of crops for each region.</span></li>
+        <li><span data-l="ar"><b>س2، نعم ويمكن قياسه:</b> <span class="en">ResNet50</span> الأساسي كان الأعلى دقة والأكثر اعتمادًا على الخلفية، بمؤشر <span class="en">BSI</span> قدره <span class="num">0.680</span>.</span><span data-l="en"><b>RQ2, yes, and it can be measured:</b> the baseline ResNet50 was the most accurate model and also the most background-dependent, with a BSI of <span class="num">0.680</span>.</span></li>
+        <li><span data-l="ar"><b>س3، نعم:</b> CALIS خفّض <span class="en">BSI</span> بنسبة <span class="num">88.2%</span> مع دقة <span class="num">96.9%</span>، وانتقل التحسن إلى ثلاث مجموعات بيانات لم يرها النموذج.</span><span data-l="en"><b>RQ3, yes:</b> CALIS cut BSI by <span class="num">88.2%</span> at <span class="num">96.9%</span> accuracy, and the gain carried over to three unseen datasets.</span></li>
+        <li><span data-l="ar"><b>س4، نعم:</b> نموذج <span class="en">TFLite</span> بحجم <span class="num">23.97</span> ميجابايت يعمل على الموبايل بدون إنترنت، ويعرض خريطة التفسير مع التشخيص.</span><span data-l="en"><b>RQ4, yes:</b> a <span class="num">23.97</span> MB TFLite model runs offline on a phone and shows the explanation map with each diagnosis.</span></li>
+      </ul>
+      <div class="next">
+        <h3><span data-l="ar">الخطوة التالية: متابعة المرض عبر الزمن</span><span data-l="en">Next: following the disease over time</span></h3>
+        <p data-l="ar">نستخدم CALIS أساسًا لنموذج زمني (<span class="en">LSTM</span> أو <span class="en">GRU</span>) يتابع الورقة صورة بعد صورة، ويقدّر مرحلة المرض وشدته، مع مؤشر جديد اسمه <span class="en">ADI</span> يقيس ثبات انتباه النموذج على الإصابة من صورة لأخرى.</p>
+        <p data-l="en">A frozen CALIS backbone feeds a temporal model (LSTM or GRU) that follows the leaf frame by frame and estimates disease stage and severity, with a proposed Attention Drift Index (ADI) that measures how steadily attention stays on the lesion across frames.</p>
+        <p class="note" style="margin-top:12px" data-l="ar">ومعها: قناع ورقة مبني على التقسيم، ومحاصيل أكثر، وصور الطائرات المسيّرة.</p>
+        <p class="note" style="margin-top:12px" data-l="en">Also planned: segmentation-based leaf masks, more crops, and drone imagery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Team -->
 <section class="plate" id="team" data-title="فريق البحث">
   <div class="plate-in">
-    <p class="kicker">فريق البحث</p>
-    <h2>ثلاث جهات، فريق واحد</h2>
-    <p class="lead">جامعة المنيا، وجامعة اللوتس بالمنيا، والجامعة المصرية اليابانية للعلوم والتكنولوجيا بالإسكندرية.</p>
+    <p class="kicker"><span data-l="ar">فريق البحث</span><span data-l="en">Research team</span></p>
+    <h2 data-l="ar">ثلاث جهات، فريق واحد</h2>
+    <h2 data-l="en">Three institutions, one team</h2>
+    <p class="lead" data-l="ar">جامعة المنيا، وجامعة اللوتس بالمنيا، والجامعة المصرية اليابانية للعلوم والتكنولوجيا بالإسكندرية.</p>
+    <p class="lead" data-l="en">Minia University, Lotus University in Minia, and the Egypt-Japan University of Science and Technology in Alexandria.</p>
 
     <div class="team">
       <div class="person">
-        <p class="role">المشرف الرئيسي</p>
-        <h3>أ.د. حسن شعبان</h3>
-        <p>قسم علوم الحاسب، كلية الحاسبات والمعلومات، جامعة المنيا</p>
+        <p class="role"><span data-l="ar">المشرف الرئيسي</span><span data-l="en">Main supervisor</span></p>
+        <h3><span data-l="ar">أ.د. حسن شعبان</span><span data-l="en">Prof. Hassan Shaban</span></h3>
+        <p data-l="ar">قسم علوم الحاسب، كلية الحاسبات والمعلومات، جامعة المنيا</p>
+        <p data-l="en">Department of Computer Science, Faculty of Computers and Information, Minia University</p>
         <div class="mails">
           <a href="mailto:hassanshaban@mu.edu.eg">hassanshaban@mu.edu.eg</a>
           <a href="mailto:hassanshahaban@minia.edu.eg">hassanshahaban@minia.edu.eg</a>
         </div>
       </div>
       <div class="person">
-        <p class="role">الباحث، ومؤلف مراسل</p>
-        <h3>وليد خضر خضراوي</h3>
-        <p>باحث ماجستير، كلية الحاسبات والمعلومات، جامعة المنيا. كلية الحاسبات وتقنية المعلومات، جامعة اللوتس بالمنيا.</p>
+        <p class="role"><span data-l="ar">الباحث، ومؤلف مراسل</span><span data-l="en">Researcher and corresponding author</span></p>
+        <h3><span data-l="ar">وليد خضر خضراوي</span><span data-l="en">Waleed K. Khadrawy</span></h3>
+        <p data-l="ar">باحث ماجستير، كلية الحاسبات والمعلومات، جامعة المنيا. كلية الحاسبات وتقنية المعلومات، جامعة اللوتس بالمنيا.</p>
+        <p data-l="en">M.Sc. researcher, Faculty of Computers and Information, Minia University. Faculty of Computers and Information Technology, Lotus University in Minia.</p>
         <div class="mails">
           <a href="mailto:waleed.khadroui@lum.edu.eg">waleed.khadroui@lum.edu.eg</a>
           <a href="mailto:waleed.khadroui@gmail.com">waleed.khadroui@gmail.com</a>
         </div>
       </div>
       <div class="person">
-        <p class="role">المشرف المشارك، ومؤلف مراسل</p>
-        <h3>أ.د. مصطفى السيد</h3>
-        <p>كلية الحاسبات والمعلومات، جامعة المنيا. كلية علوم الحاسب وتقنية المعلومات، الجامعة المصرية اليابانية للعلوم والتكنولوجيا.</p>
+        <p class="role"><span data-l="ar">المشرف المشارك، ومؤلف مراسل</span><span data-l="en">Co-supervisor and corresponding author</span></p>
+        <h3><span data-l="ar">أ.د. مصطفى السيد</span><span data-l="en">Prof. Mustafa Al-Sayed</span></h3>
+        <p data-l="ar">كلية الحاسبات والمعلومات، جامعة المنيا. كلية علوم الحاسب وتقنية المعلومات، الجامعة المصرية اليابانية للعلوم والتكنولوجيا.</p>
+        <p data-l="en">Faculty of Computers and Information, Minia University. Faculty of Computer Science and Information Technology, Egypt-Japan University of Science and Technology.</p>
         <div class="mails">
           <a href="mailto:mustafa.al-sayed@mu.edu.eg">mustafa.al-sayed@mu.edu.eg</a>
           <a href="mailto:mustafa.alsayed@ejust.edu.eg">mustafa.alsayed@ejust.edu.eg</a>
@@ -713,16 +915,18 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
   </div>
 </section>
 
-<!-- 10. Cite -->
+<!-- 12. Cite -->
 <section class="plate dark" id="cite" data-title="الاقتباس والروابط">
   <div class="plate-in">
-    <p class="kicker">الاقتباس</p>
-    <h2>للاستشهاد بالبحثين</h2>
-    <p class="lead">صيغة BibTeX جاهزة للنسخ.</p>
+    <p class="kicker"><span data-l="ar">الاقتباس</span><span data-l="en">Cite</span></p>
+    <h2 data-l="ar">للاستشهاد بالبحثين</h2>
+    <h2 data-l="en">How to cite the two papers</h2>
+    <p class="lead" data-l="ar">صيغة BibTeX جاهزة للنسخ.</p>
+    <p class="lead" data-l="en">Ready-to-copy BibTeX.</p>
 
     <div class="cites">
       <div class="cite">
-        <div class="cite-head"><b>البحث الأول، IJISAE 2025</b><button class="copy" type="button" data-copy="bib1">انسخ</button></div>
+        <div class="cite-head"><b><span data-l="ar">البحث الأول، IJISAE 2025</span><span data-l="en">Paper 1, IJISAE 2025</span></b><button class="copy" type="button" data-copy="bib1"><span data-l="ar">انسخ</span><span data-l="en">Copy</span></button></div>
 <pre id="bib1">@article{shaban2025crop,
   title   = {A Comparative Study of AI-based Learning Models
              for Crop Recommendation in Egypt},
@@ -735,7 +939,7 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
 }</pre>
       </div>
       <div class="cite">
-        <div class="cite-head"><b>البحث الثاني، Scientific Reports 2026</b><button class="copy" type="button" data-copy="bib2">انسخ</button></div>
+        <div class="cite-head"><b><span data-l="ar">البحث الثاني، Scientific Reports 2026</span><span data-l="en">Paper 2, Scientific Reports 2026</span></b><button class="copy" type="button" data-copy="bib2"><span data-l="ar">انسخ</span><span data-l="en">Copy</span></button></div>
 <pre id="bib2">@article{shaban2026calis,
   title   = {CALIS: Confusion-Aware, Lesion-Focused, and
              Background-Invariant Supervision Guided by
@@ -750,9 +954,9 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
     </div>
 
     <div class="closing">
-      <a class="btn solid" href="https://ijisae.org/index.php/IJISAE/article/view/7971" target="_blank" rel="noopener">بحث توصية المحاصيل</a>
-      <a class="btn ghost" href="https://github.com/w3leed/CALIS-plant-leaf-disease" target="_blank" rel="noopener">كود CALIS على GitHub</a>
-      <a class="btn ghost" href="https://doi.org/10.5281/zenodo.20877510" target="_blank" rel="noopener">أرشيف CALIS على Zenodo</a>
+      <a class="btn solid" href="https://ijisae.org/index.php/IJISAE/article/view/7971" target="_blank" rel="noopener"><span data-l="ar">بحث توصية المحاصيل</span><span data-l="en">Crop recommendation paper</span></a>
+      <a class="btn ghost" href="https://github.com/w3leed/CALIS-plant-leaf-disease" target="_blank" rel="noopener"><span data-l="ar">كود CALIS على GitHub</span><span data-l="en">CALIS code on GitHub</span></a>
+      <a class="btn ghost" href="https://doi.org/10.5281/zenodo.20877510" target="_blank" rel="noopener"><span data-l="ar">أرشيف CALIS على Zenodo</span><span data-l="en">CALIS archive on Zenodo</span></a>
     </div>
   </div>
 </section>
@@ -761,26 +965,59 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
 
 <footer>
   <div class="plate-in">
-    <span>© 2026 حسن شعبان، وليد خضر خضراوي، مصطفى السيد</span>
-    <span>جامعة المنيا، جامعة اللوتس بالمنيا، الجامعة المصرية اليابانية للعلوم والتكنولوجيا</span>
+    <span><span data-l="ar">© 2026 حسن شعبان، وليد خضر خضراوي، مصطفى السيد</span><span data-l="en">© 2026 Hassan Shaban, Waleed K. Khadrawy, Mustafa Al-Sayed</span></span>
+    <span><span data-l="ar">جامعة المنيا، جامعة اللوتس بالمنيا، الجامعة المصرية اليابانية للعلوم والتكنولوجيا</span><span data-l="en">Minia University, Lotus University in Minia, Egypt-Japan University of Science and Technology</span></span>
   </div>
 </footer>
 
-<div class="pres-ui" role="toolbar" aria-label="التحكم في العرض">
-  <button type="button" data-prev aria-label="الشريحة السابقة">السابقة</button>
-  <span class="count" id="count">1 / 10</span>
-  <button type="button" data-next aria-label="الشريحة التالية">التالية</button>
-  <button type="button" data-full>ملء الشاشة</button>
-  <button type="button" data-exit>إنهاء العرض</button>
+<div class="pres-ui" role="toolbar">
+  <button type="button" data-prev><span data-l="ar">السابقة</span><span data-l="en">Previous</span></button>
+  <span class="count" id="count">1 / 12</span>
+  <button type="button" data-next><span data-l="ar">التالية</span><span data-l="en">Next</span></button>
+  <button type="button" data-full><span data-l="ar">ملء الشاشة</span><span data-l="en">Full screen</span></button>
+  <button type="button" data-exit><span data-l="ar">إنهاء العرض</span><span data-l="en">End</span></button>
 </div>
 
 <script>
 (function(){
+  var root = document.documentElement;
+  var TEXT = {
+    ar: {
+      title: 'وليد خضراوي | رسالة ماجستير في الذكاء الاصطناعي للزراعة المستدامة',
+      desc: 'رسالة ماجستير وبحثان محكَّمان في الذكاء الاصطناعي للزراعة المصرية: توصية المحاصيل (IJISAE 2025) وتشخيص أمراض أوراق النبات بإطار CALIS (Scientific Reports 2026).',
+      leaf: 'ورقة نبات عليها خريطة انتباه تتركّز على موضع الإصابة وليس على الخلفية',
+      nav: 'أقسام الصفحة', bar: 'التحكم في العرض', copied: 'تم النسخ'
+    },
+    en: {
+      title: 'Waleed K. Khadrawy | M.Sc. thesis on AI for sustainable agriculture',
+      desc: 'A master\'s thesis and two peer-reviewed papers on AI for Egyptian agriculture: crop recommendation (IJISAE 2025) and plant leaf disease diagnosis with CALIS (Scientific Reports 2026).',
+      leaf: 'A plant leaf with an attention map focused on the lesion rather than the background',
+      nav: 'Page sections', bar: 'Presentation controls', copied: 'Copied'
+    }
+  };
+  function lang(){ return root.lang === 'en' ? 'en' : 'ar'; }
+  function applyLang(l){
+    root.lang = l; root.dir = l === 'en' ? 'ltr' : 'rtl';
+    var t = TEXT[l];
+    document.title = t.title;
+    var m = document.querySelector('meta[name="description"]'); if (m) m.setAttribute('content', t.desc);
+    document.getElementById('leafTitle').textContent = t.leaf;
+    document.querySelector('.topnav').setAttribute('aria-label', t.nav);
+    document.querySelector('.pres-ui').setAttribute('aria-label', t.bar);
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  applyLang(lang());
+  document.querySelector('[data-lang-toggle]').addEventListener('click', function(){
+    applyLang(lang() === 'en' ? 'ar' : 'en');
+    if (presenting) fit();
+  });
+
   // copy BibTeX
   document.querySelectorAll('[data-copy]').forEach(function(btn){
+    var original = btn.innerHTML;
     btn.addEventListener('click', function(){
       var text = document.getElementById(btn.dataset.copy).textContent;
-      var done = function(){ btn.textContent = 'تم النسخ'; setTimeout(function(){ btn.textContent = 'انسخ'; }, 1800); };
+      var done = function(){ btn.textContent = TEXT[lang()].copied; setTimeout(function(){ btn.innerHTML = original; }, 1800); };
       if (navigator.clipboard) { navigator.clipboard.writeText(text).then(done, function(){}); }
       else { var t=document.createElement('textarea'); t.value=text; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); done(); }
     });
@@ -836,10 +1073,11 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
   });
   document.addEventListener('keydown', function(e){
     if (!presenting) return;
-    var k = e.key;
-    // Arabic reading order: left arrow moves forward
-    if (k === 'ArrowLeft' || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); show(cur + 1); }
-    else if (k === 'ArrowRight' || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); show(cur - 1); }
+    var k = e.key, rtl = root.dir === 'rtl';
+    // the arrow that points in the reading direction moves forward
+    var fwd = rtl ? 'ArrowLeft' : 'ArrowRight', back = rtl ? 'ArrowRight' : 'ArrowLeft';
+    if (k === fwd || k === 'ArrowDown' || k === 'PageDown' || k === ' ' || k === 'Enter') { e.preventDefault(); show(cur + 1); }
+    else if (k === back || k === 'ArrowUp' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); show(cur - 1); }
     else if (k === 'Home') { show(0); }
     else if (k === 'End') { show(slides.length - 1); }
     else if (k === 'Escape') { if (!document.fullscreenElement) exit(); }
@@ -852,7 +1090,7 @@ body.present .progress{display:block;position:fixed;top:0;inset-inline-start:0;h
   document.addEventListener('touchend', function(e){
     if (!presenting || tx === null) return;
     var dx = e.changedTouches[0].clientX - tx; tx = null;
-    if (Math.abs(dx) > 50) show(dx > 0 ? cur + 1 : cur - 1);
+    if (Math.abs(dx) > 50) { var next = root.dir === 'rtl' ? dx > 0 : dx < 0; show(next ? cur + 1 : cur - 1); }
   });
   if (/[?&]present\b/.test(location.search)) enter(0);
 })();
